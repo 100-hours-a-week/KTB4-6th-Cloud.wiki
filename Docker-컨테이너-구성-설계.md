@@ -31,28 +31,13 @@ Meety는 FE 1명, BE 2명, AI 1명이 각각 다른 런타임(Node 빌드, Java/
 
 ## 3. Docker 컨테이너 구성
 
-- 1-1에서 정한 서버 구성 요소
-    
-    
-    | 구성 요소 | 상태 | 비고 |
-    | --- | --- | --- |
-    | Frontend | Stateless |  |
-    | Backend API | Stateless |  |
-    | AI Server | Stateless | V1은 외부 API 호출 방식으로 진행 |
-    | Nginx | Stateless |  |
-    | Redis | Stateful(손실 허용) | BE 파트에서 사용 고려 중 |
-    | DB | Stateful(복구 불가) | BE 파트에서 종류 고려 중 |
-    | S3 | Stateful | 컨테이너 범위 밖 |
-    - Redis, DB: BE 파트 목요일 결정 예정
-
 #### 컨테이너화 하는 구성 요소
 
+1-1-2. 도커 사용 이유에서 언급한 이유와 컨테이너화 하는 이유 동일
+
 - Frontend
-    - 빌드 산출물 + Nginx 이미지로 배포 일관성 확보
 - Backend API
-    - 런타임·의존성 버전을 이미지에 고정
 - AI Server
-    - 외부 API 호출 방식(V1, 이후 변경 가능)이라 이미지가 무겁지 않음
 - Nginx
     - 설정 파일만 볼륨 마운트, 컨테이너화 비용 거의 없음
 
