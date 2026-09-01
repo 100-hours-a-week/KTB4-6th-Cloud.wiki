@@ -15,5 +15,5 @@
 <details>
 <summary>ADR</summary>
 
-- [[ADR‐001: BE, AI 서버 통신 방식에 따른 서버 구성|ADR‐001: BE, AI 서버 통신 방식에 따른 서버 구성]]
+- [[BE, AI 서버 통신 방식에 따른 서버 구성|ADR‐001: BE, AI 서버 통신 방식에 따른 서버 구성]]
 </details>
