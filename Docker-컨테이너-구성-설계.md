@@ -38,6 +38,13 @@ Meety는 FE 1명, BE 2명, AI 1명이 각각 다른 런타임(Node 빌드, Java/
 - Backend API
 - AI Server
 
+> WebSocket vs gRPC 고민 중 (AI, BE 파트와 함께)
+> 
+> 
+> 녹음을 실시간으로 텍스트 변환 해 띄워줘야 하기 때문에 지속적인 연결이 필요하다.
+> 최대 90분 동안 연결이 끊어지면 안 되기 때문에 연결 방식에 대한 고민이 더 필요하다.
+>
+
 #### 고민 더 필요
 
 - Frontend
