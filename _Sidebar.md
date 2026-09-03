@@ -10,6 +10,7 @@
 <details>
 <summary>ADR</summary>
 
-- [[BE, AI 서버 통신 방식에 따른 서버 구성|ADR‐001: BE, AI 서버 통신 방식에 따른 서버 구성]]
-- [[CSP 선정|ADR‐002: V1~V3 CSP 선정]]
+- [[CSP 선정|ADR‐001: V1~V3 CSP 선정]]
+- [[BE, AI 서버 통신 방식에 따른 서버 구성|ADR‐002: BE, AI 서버 통신 방식에 따른 서버 구성]]
+
 </details>
