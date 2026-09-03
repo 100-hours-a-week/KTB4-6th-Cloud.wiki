@@ -49,20 +49,13 @@ AWS·Azure는 예외 리전(중국, 정부·소버린 클라우드)만 빼면 �
 
 - 출처
     - [AWS 프리티어](https://aws.amazon.com/ko/free/)
-    - 
-    - 
-    - 
-    
-    
-    https://aws.amazon.com/ko/s3/pricing/?loc=ft&refid=011f28e3-1dfa-405d-894f-3e05b14038a6#AWS_Free_Tier
-    
-    https://aws.amazon.com/ko/free/free-tier-faqs/?p=ft&c=hp2&z=6
-    
-    https://docs.cloud.google.com/free/docs/free-cloud-features?hl=ko
-    
-    https://azure.microsoft.com/ko-kr/pricing/purchase-options/azure-account
-    
-    https://azure.microsoft.com/ko-kr/pricing/free-services/
+    - [AWS S3 요금](https://aws.amazon.com/ko/s3/pricing/?loc=ft&refid=011f28e3-1dfa-405d-894f-3e05b14038a6#AWS_Free_Tier)
+    - [AWS 프리티어 F&A - 리전 확인](https://aws.amazon.com/ko/free/free-tier-faqs/?p=ft&c=hp2&z=6)
+    - [무료 GCP 기능 및 혜택](https://docs.cloud.google.com/free/docs/free-cloud-features?hl=ko)
+    - [Azure 무료 계정](https://azure.microsoft.com/ko-kr/pricing/purchase-options/azure-account)
+    - [Azure 체험 서비스](https://azure.microsoft.com/ko-kr/pricing/free-services/)
+
+> Azure은 비용과 숙련도 측면에서 배제하고 비교를 시작한다
 
 ## Decision Drivers
 
@@ -73,10 +66,6 @@ AWS·Azure는 예외 리전(중국, 정부·소버린 클라우드)만 빼면 �
 - **확장성**: V2(빠른 성장), V3(조직 분리)까지 감안한 관리형 서비스 생태계 성숙도
 
 ## Considered Options
-
-비교 전 각 CSP 특징 나열
-
-Azure은 비용과 숙련도 측면에서 배제하고 비교를 시작한다
 
 ### 1. GCP로 V1~V3 전부 진행
 
