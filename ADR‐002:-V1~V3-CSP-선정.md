@@ -14,6 +14,56 @@
 
 프로젝트 전체 지원금: 90만 원
 
+### 비교 전 각 CSP 특징
+#### 1) 비용 (온디맨드 요금, 서울 리전 기준, 월 환산 730h)
+
+| 사이즈(2vCPU 기준) | AWS | GCP | Azure |
+| --- | --- | --- | --- |
+| micro (1GiB) | t3.micro — $0.0130/hr(약 $9.49/월) | e2-micro — $0.010746/hr(약 $7.84/월) | B2ts v2 — $0.0130/hr(약 $9.49/월) |
+| small (2GiB) | t3.small — $0.026/hr(약 $18.98/월) | e2-small — $0.021491/hr(약 $15.69/월) | 해당 사양 없음 |
+| medium (4GiB) | t3.medium — $0.052/hr(약 $37.96/월) | e2-medium — $0.0430/hr(약 $31.38/월) | B2ls v2 — $0.0520/hr(약 $37.96/월) |
+
+스펙·리전(서울)·과금 모델(순수 온디맨드)을 통일해 비교하면 AWS와 Azure는 사실상 동일 단가이고 GCP만 약 17% 저렴하다. 월 기준 차이도 7달러 안팎에 불과해 V1 규모에서는 CSP 간 온디맨드 비용 차이가 단독 결정 기준이 되기 어렵다.
+
+#### 2) 신규가입 크레딧(체험판)
+
+| 항목 | AWS | GCP | Azure |
+| --- | --- | --- | --- |
+| 금액 | $200 | $300 | $200 |
+| 유효기간 | 12개월 | 90일 | **30일** |
+| 리전 제한 | 없음(중국·GovCloud 제외, 서울 포함) | 명시적 제한 없음(미확인) | 없음(미국정부·중국·독일 소버린 제외, 서울 포함) |
+| 주요 제외 서비스 | 명시적 제외 없음 | Gemini API, 생성형 AI 파트너 모델, VM GPU 추가, Marketplace | 확인 안 됨 |
+| 소진/만료 시 | Free Plan 자동 계정 폐쇄(과금 없음) / Paid Plan 전환 시 자동 과금 | 자동 중지 → 30일 유예 내 업그레이드해야 재개 | 자동 비활성화 → 업그레이드해야 재개 |
+
+#### 3) 상시/기간제 무료 서비스 (크레딧과 별개)
+
+| 항목 | AWS | GCP (Always Free) | Azure (12개월 무료) |
+| --- | --- | --- | --- |
+| 컴퓨팅 | 해당 없음(크레딧에 통합 운영) | e2-micro 1개/월, 영구 무료(서울 제외) | B1s·B2pts v2·B2ats v2 각 750시간/월, 12개월 |
+| 스토리지 | 해당 없음 | Cloud Storage 5GB, 영구 무료(서울 제외) | 컨테이너 전용 스토리지 5TiB 미만, 상시 무료 |
+| 관리형 DB | RDS(db.t3.micro, db.t4g.micro / MySQL·PostgreSQL·MariaDB) 크레딧 대상 확인 | 확인 안 됨 | 확인 안 됨 |
+
+#### 리전 요약
+
+AWS·Azure는 예외 리전(중국, 정부·소버린 클라우드)만 빼면 서울을 포함한 전 세계 상업 리전에서 크레딧·무료 서비스가 동일하게 적용된다. 반면 GCP는 신규가입 크레딧 자체에는 리전 제한이 명시되어 있지 않지만, **Always Free(상시 무료) 컴퓨팅·스토리지는 미국 3개 리전(us-west1·us-central1·us-east1)에만 적용되고 서울은 제외**된다.
+
+- 출처
+    - [AWS 프리티어](https://aws.amazon.com/ko/free/)
+    - 
+    - 
+    - 
+    
+    
+    https://aws.amazon.com/ko/s3/pricing/?loc=ft&refid=011f28e3-1dfa-405d-894f-3e05b14038a6#AWS_Free_Tier
+    
+    https://aws.amazon.com/ko/free/free-tier-faqs/?p=ft&c=hp2&z=6
+    
+    https://docs.cloud.google.com/free/docs/free-cloud-features?hl=ko
+    
+    https://azure.microsoft.com/ko-kr/pricing/purchase-options/azure-account
+    
+    https://azure.microsoft.com/ko-kr/pricing/free-services/
+
 ## Decision Drivers
 
 - **비용**: 신규가입 크레딧 규모와 유효기간, 크레딧 소진 후 실제 인스턴스 단가
