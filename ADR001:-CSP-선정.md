@@ -47,12 +47,12 @@
 AWS·Azure는 예외 리전(중국, 정부·소버린 클라우드)만 빼면 서울을 포함한 전 세계 상업 리전에서 크레딧·무료 서비스가 동일하게 적용된다. 반면 GCP는 신규가입 크레딧 자체에는 리전 제한이 명시되어 있지 않지만, Always Free(상시 무료) 컴퓨팅·스토리지는 미국 3개 리전(us-west1·us-central1·us-east1)에만 적용되고 서울은 제외된다.
 
 - 출처
-    - AWS 프리티어
-    - AWS S3 요금
-    - AWS 프리티어 F&A - 리전 확인
-    - 무료 GCP 기능 및 혜택
-    - Azure 무료 계정
-    - Azure 체험 서비스
+    - [AWS 프리티어](https://aws.amazon.com/ko/free/)
+    - [AWS S3 요금](https://aws.amazon.com/ko/s3/pricing/?loc=ft&refid=011f28e3-1dfa-405d-894f-3e05b14038a6#AWS_Free_Tier)
+    - [AWS 프리티어 F&A - 리전 확인](https://aws.amazon.com/ko/free/free-tier-faqs/?p=ft&c=hp2&z=6)
+    - [무료 GCP 기능 및 혜택](https://docs.cloud.google.com/free/docs/free-cloud-features?hl=ko)
+    - [Azure 무료 계정](https://azure.microsoft.com/ko-kr/pricing/purchase-options/azure-account)
+    - [Azure 체험 서비스](https://azure.microsoft.com/ko-kr/pricing/free-services/)
 
 > Azure는 온디맨드 비용 자체는 AWS와 동일하지만, 신규가입 크레딧 유효기간이 30일로 3주(21일) 배포 주기와 맞물려 사실상 여유가 거의 없고, 팀 숙련도도 낮아 비교 대상에서 배제하고 시작한다.
 > 
