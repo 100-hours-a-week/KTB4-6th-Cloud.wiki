@@ -11,7 +11,7 @@
 2. RPS
 
 ## 2. 아키텍처 설계
-- [문서]
+- [문서](https://github.com/100-hours-a-week/KTB4-6th-Cloud-/wiki/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%84%A4%EA%B3%84)
 1. CSP 선택
 2. 서버 구성 요소
 3. 배포 파이프라인 및 전략
