@@ -10,7 +10,7 @@
 <details>
 <summary>ADR</summary>
 
-- [[CSP 선정|ADR‐001: V1~V3 CSP 선정]]
+- [[CSP 선정|ADR‐001: CSP 선정]]
 - [[BE, AI 서버 통신 방식에 따른 서버 구성|ADR‐002: BE, AI 서버 통신 방식에 따른 서버 구성]]
 - [[DB 관리 방법|ADR‐003: DB 관리 방법]]
 - [[Nginx 배포 방식|ADR‐004: Nginx 배포 방식]]
