@@ -4,3 +4,4 @@
 - [ADR‐004: DB 관리 방법](https://github.com/100-hours-a-week/KTB4-6th-Cloud-/wiki/ADR%E2%80%90004:-DB-%EA%B4%80%EB%A6%AC-%EB%B0%A9%EB%B2%95)
 - [ADR‐005: Nginx 배포 방식](https://github.com/100-hours-a-week/KTB4-6th-Cloud-/wiki/ADR%E2%80%90005:-Nginx-%EB%B0%B0%ED%8F%AC-%EB%B0%A9%EC%8B%9D)
 - [ADR‐006: Redis 도입 여부](https://github.com/100-hours-a-week/KTB4-6th-Cloud-/wiki/ADR%E2%80%90006:-Redis-%EB%8F%84%EC%9E%85-%EC%97%AC%EB%B6%80)
+- [ADR‐007: CI 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud-/wiki/ADR%E2%80%90007:-CI-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95)
