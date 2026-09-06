@@ -100,6 +100,10 @@ GitLab 저장소에 내장된 CI/CD 도구.
 | 비용(레포 3개, 팀 5명 기준) | 완전 무료(public 레포, 사용량 제한 없음) | 서버 비용 별도 발생 | 해당 없음 | 무료 tier 존재하나 별도 관리 필요 |
 | 3주 배포 주기 내 도입 가능성 | 높음 | 낮음 | 낮음 | 중간 |
 
+> 출처
+> 
+> - [비교](https://www.atlassian.com/ko/continuous-delivery/continuous-integration/tools)
+
 ---
 
 ## Decision
