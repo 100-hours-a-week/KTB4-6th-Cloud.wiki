@@ -34,6 +34,9 @@ GitHub 저장소에 내장된 CI/CD 도구로, 워크플로우를 레포 안의 
 1. GitHub-hosted 러너는 사양이 고정되어 있어, 특수한 빌드 환경(예: GPU 필요)에는 유연성이 떨어진다.
 
 **적합 조건**: 이미 GitHub을 사용 중이고, 별도 빌드 서버 운영 부담 없이 빠르게 CI를 도입해야 할 때 적합하다.
+> 출처
+> 
+> - [Github Actions](https://docs.github.com/ko/actions/get-started/understand-github-actions)
 
 ### 2. Jenkins
 
@@ -51,6 +54,10 @@ GitHub 저장소에 내장된 CI/CD 도구로, 워크플로우를 레포 안의 
 
 **적합 조건**: 온프레미스 환경이거나, GitHub-hosted 러너로 해결되지 않는 특수한 빌드 요구사항이 있고, 이를 운영할 여력이 있는 팀에 적합하다. Meety처럼 인프라 1인 체제에는 맞지 않아 상세 비교에서 제외한다.
 
+> 출처
+> 
+> - [Jenkins](https://www.jenkins.io/doc/book/installing/)
+
 ### 3. GitLab CI
 
 GitLab 저장소에 내장된 CI/CD 도구.
@@ -60,6 +67,10 @@ GitLab 저장소에 내장된 CI/CD 도구.
 1. Meety는 이미 GitHub에 코드가 있으므로, GitLab CI를 쓰려면 레포 자체를 GitLab으로 이전하거나 GitHub 레포를 GitLab에 미러링해야 한다. 이 이전 작업 자체가 3주 배포 주기 안에서 불필요한 비용이다.
 
 **적합 조건**: 처음부터 GitLab을 저장소로 사용 중일 때 적합하다. Meety 상황에는 맞지 않아 상세 비교에서 제외한다.
+
+> 출처
+> 
+> - [GitLab](https://about.gitlab.com/why-gitlab/)
 
 ### 4. CircleCI
 
@@ -75,6 +86,10 @@ GitLab 저장소에 내장된 CI/CD 도구.
 2. 무료 tier의 크레딧(빌드 시간) 정책이 GitHub Actions의 조직 단위 무료 사용량과 별도로 관리되어야 해, 이미 GitHub Actions로 충분히 커버되는 상황에서 굳이 추가로 계정을 관리할 실익이 없다.
 
 **적합 조건**: GitHub Actions만으로 빌드 사양이 부족하거나, 여러 CI 서비스를 비교해 더 유리한 무료 tier를 찾아야 할 때 검토할 가치가 있다. Meety의 규모에서는 GitHub Actions로 충분해 상세 비교에서 제외한다.
+
+> 출처
+> 
+> - [CircleCI](https://youtu.be/dLdy3WUizAI?si=U07ZivDrRfaaZJ0a)
 
 ### 비교 요약
 
