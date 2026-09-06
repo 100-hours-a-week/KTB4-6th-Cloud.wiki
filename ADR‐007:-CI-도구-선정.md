@@ -102,7 +102,8 @@ GitLab 저장소에 내장된 CI/CD 도구.
 
 > 출처
 > 
-> - [비교](https://www.atlassian.com/ko/continuous-delivery/continuous-integration/tools)
+> - [atlassian](https://www.atlassian.com/ko/continuous-delivery/continuous-integration/tools)
+> - [apidog](https://apidog.com/kr/blog/best-ci-cd-tools-2/)
 
 ---
 
