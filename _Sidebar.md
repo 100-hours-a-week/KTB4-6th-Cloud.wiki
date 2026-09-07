@@ -8,4 +8,3 @@
   - [[ADR‐005: Nginx 배포 방식|ADR‐005: Nginx 배포 방식]]
   - [[ADR‐006: Redis 도입 여부|ADR‐006: Redis 도입 여부]]
   - [[ADR‐007: CI 도구 선정|ADR‐007: CI 도구 선정]]
-  - [[ADR-008: Nginx 배포 방식 (이미지 관리 전략)|ADR-008: Nginx 배포 방식 (이미지 관리 전략)]]
