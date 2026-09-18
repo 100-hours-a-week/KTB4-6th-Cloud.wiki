@@ -1,3 +1,5 @@
+# ADR-004: DB 관리 방법
+
 ## Status
 
 `Accepted`

@@ -1,3 +1,9 @@
+# 2026-09-17 meety-data MySQL 메모리 튜닝
+
+## 상태
+
+해결
+
 ## 🐞 배경
 
 - `meety-data` 호스트는 물리 메모리 908Mi의 저사양 인스턴스로, `mysql:8.4`와 `redis:7-alpine`을 함께 운영 중

@@ -1,3 +1,5 @@
+# ADR-002: 이미지 빌드·저장·Tag 전략
+
 ## Status
 
 `Proposed`

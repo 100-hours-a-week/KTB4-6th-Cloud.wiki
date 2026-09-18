@@ -1,3 +1,5 @@
+# ADR-006: Redis 도입 여부
+
 ## Status
 
 `Accepted`

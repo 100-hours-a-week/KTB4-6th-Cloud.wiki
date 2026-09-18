@@ -1,3 +1,9 @@
+# 2026-09-17 Backend 헬스체크 - DB 연결 트러블슈팅 기록
+
+## 상태
+
+해결
+
 ## 1. 개요
 
 - **대상**: `app-v1-meety` 호스트의 `meety-backend-1` 컨테이너 (Spring Boot, 이미지 `devkyulim/meety-be:test`)
