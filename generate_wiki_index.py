@@ -9,7 +9,7 @@ GitHub Wiki 저장소(로컬 클론본)를 스캔해서
 
 전제:
   - GitHub Wiki는 <repo>.wiki.git 이라는 별도의 git 저장소입니다.
-    먼저 로컬에 클론해두고, 그 경로를 이 스크립트의 인자로 넘겨주세요.
+    먼저 로컬에 클론해두고, 이 스크립트를 클론 폴더 최상위에 두고 실행하세요.
     예) git clone https://github.com/100-hours-a-week/KTB4-6th-Cloud.wiki.git
 
   - 이 스크립트는 파일을 "생성/수정"만 합니다. git add/commit/push는
@@ -17,16 +17,19 @@ GitHub Wiki 저장소(로컬 클론본)를 스캔해서
 
 이 스크립트는 문서 본문을 생성하거나 다른 폴더에서 복사하지 않습니다.
 본문은 해당 .md 파일에 저장해야 하며, 빈 문서는 인덱스에 '본문 없음'으로 표시합니다.
-카테고리는 ADR, 개인 문서, 작업 내역, 트러블슈팅, 기타로 구분합니다.
-작업 내역은 최상위 작업 내역.md 또는 작업 내역/ 하위에 작성할 수 있습니다.
-번호는 카테고리별 표시 순번이며 기존 ADR 식별자는 유지합니다.
-정렬은 ADR 번호순, 트러블슈팅 파일명 날짜 최신순, 나머지 파일명순입니다.
 
-카테고리별로 1번부터 표시하며 ADR 식별자는 유지합니다.
-개인 문서/와 작업 내역/ 폴더, 최상위 작업 내역.md를 분류합니다.
-정렬은 ADR 번호순, 트러블슈팅 파일명 날짜 최신순, 나머지 파일명순입니다.
+카테고리:
+  ADR, 개인 문서, 작업 내역, 트러블슈팅, 기타로 구분합니다.
+  작업 내역은 최상위 작업 내역.md 또는 작업 내역/ 하위에 작성할 수 있습니다.
 
-사용법 (개인 Wiki 폴더 안에서):
+번호와 정렬 (파일명 기준):
+  - ADR: 파일명의 ADR 번호를 그대로 표시합니다.   예) ADR-003:-...md → 3
+  - 그 외: 파일명 맨 앞의 "숫자." 접두사를 표시합니다. 예) 2. SLI-SLO-설계-문서.md → 2
+  - 모든 카테고리를 표시 번호 오름차순으로 정렬합니다.
+  - 번호가 없는 파일은 번호 칸을 '-'로 두고 맨 뒤(파일명순)에 배치하며 경고합니다.
+  - 같은 카테고리 안에서 번호가 겹치면 경고합니다.
+
+사용법 (Wiki 클론 폴더 안에서):
   python3 generate_wiki_index.py                 # 로컬 인덱스 생성
   python3 generate_wiki_index.py --check         # 생성 결과 일치 검사, 쓰기 없음
   python3 generate_wiki_index.py --verify-remote # 게시 원문 비교, 쓰기/게시 없음
@@ -37,13 +40,15 @@ import argparse
 import re
 import subprocess
 import sys
-from pathlib import Path
+from collections import defaultdict
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+from urllib.error import URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
-from urllib.error import URLError
 
-# 개인 Wiki 전용 주소. 로컬 폴더는 분류에만 사용하고 페이지 URL에는 넣지 않는다.
+# 로컬 폴더는 분류에만 사용하고 페이지 URL에는 넣지 않는다.
 WIKI_BASE_URL = "https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki"
 RAW_BASE_URL = "https://raw.githubusercontent.com/wiki/100-hours-a-week/KTB4-6th-Cloud"
 
@@ -59,6 +64,7 @@ def wiki_link(title: str, filename: str) -> str:
     encoded_target = quote(Path(filename).name.replace(" ", "-"), safe="")
     label = title.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]").replace("|", "&#124;")
     return f"[{label}]({WIKI_BASE_URL}/{encoded_target})"
+
 
 # ── 자동 생성 표를 넣을 마커 (Home.md에 미리 이 두 줄을 넣어두어야 함) ──
 MARKER_START = "<!-- AUTO:START -->"
@@ -76,16 +82,35 @@ FOLDER_CATEGORY = {
     "트러블슈팅": "TS",
 }
 
+# 최상위에 한 파일로 누적하는 작업 기록 파일명
+WORK_LOG_STEMS = {"작업 내역", "작업-내역", "작업_내역"}
+
+# 파일명 맨 앞의 표시 번호. "1. 제목"(로컬 생성) / "1.-제목"(웹 생성) 모두 인식한다.
+# 점(.)을 필수로 요구해서 "2026-09-17-..." 같은 날짜 시작 파일명을 번호로 오인하지 않는다.
+NUMBER_PREFIX_RE = re.compile(r"^(\d+)\.[\s\-]")
+
+# ADR-001, ADR‐001 (유니코드 하이픈 포함) 모두 매칭
+ADR_NUMBER_RE = re.compile(r"ADR[-‐](\d+)")
+
+# 날짜 패턴: 2026-09-17 또는 2026‐09‐17 (유니코드 하이픈)
+DATE_RE = re.compile(r"(\d{4})[-‐](\d{2})[-‐](\d{2})")
+
 
 @dataclass
 class WikiPage:
-    filename: str          # 실제 파일명 (확장자 제외) = 링크 타깃
-    title: str             # 화면에 보여줄 제목 (파일 내 첫 '# ' 줄에서 추출)
-    category: str          # ADR / PERSONAL / WORK / TS / ETC
-    order_key: str = ""    # 정렬용 키 (ADR 번호, 날짜 등)
-    status: str = "-"      # 트러블슈팅 상태. 파일에 명시 안 되어 있으면 "-"
-    source_path: str = ""  # 게시 원문 대조에는 폴더를 포함한 실제 경로가 필요하다.
+    filename: str               # 실제 파일명 (확장자 제외, 공백→하이픈) = 링크 타깃
+    title: str                  # 화면에 보여줄 제목 (파일 내 첫 '# ' 줄에서 추출)
+    category: str               # ADR / PERSONAL / WORK / TS / ETC
+    number: Optional[int]       # 파일명에서 읽은 표시 번호. 없으면 None
+    date: str = "-"             # 트러블슈팅 날짜 (파일명에서 추출, YYYY-MM-DD)
+    status: str = "-"           # 트러블슈팅 상태. 파일에 명시 안 되어 있으면 "-"
+    source_path: str = ""       # 게시 원문 대조에는 폴더를 포함한 실제 경로가 필요하다.
     has_content: bool = True
+
+    @property
+    def number_display(self) -> str:
+        """표시용 번호. 번호가 없으면 임의로 매기지 않고 '-'로 둔다."""
+        return str(self.number) if self.number is not None else "-"
 
 
 def extract_title(md_path: Path, fallback: str) -> str:
@@ -139,40 +164,40 @@ def extract_status(md_path: Path) -> str:
     return "-"
 
 
-def categorize(rel_path: Path) -> tuple[str, str]:
+def categorize(rel_path: Path) -> str:
     """
-    최상위 폴더명을 기준으로 (카테고리, 정렬키) 를 반환한다.
-    - ADR/ 폴더 → "ADR", 파일명의 'ADR-001' 번호로 정렬
-    - 트러블슈팅/ 폴더 → "TS", 파일명의 'YYYY-MM-DD' 날짜로 정렬
-    - 개인 문서/(이전 인프라/) → "PERSONAL", 파일명으로 정렬
-    - 작업 내역/ 또는 최상위 작업 내역.md → "WORK", 파일명으로 정렬
+    최상위 폴더명을 기준으로 카테고리를 반환한다.
+    - ADR/ → "ADR", 트러블슈팅/ → "TS"
+    - 개인 문서/(이전 인프라/) → "PERSONAL"
+    - 작업 내역/ 또는 최상위 작업 내역.md → "WORK"
     - 그 외(최상위에 있거나 다른 폴더) → "ETC"
     """
     parts = rel_path.parts
     top_folder = parts[0] if len(parts) > 1 else None
-    stem = rel_path.stem
 
-    category = FOLDER_CATEGORY.get(top_folder, "ETC")
-    # 한 파일로 누적하는 작업 기록도 별도 카테고리에 포함한다.
-    if len(parts) == 1 and stem in {"작업 내역", "작업-내역", "작업_내역"}:
-        category = "WORK"
-    # 한 파일로 누적 기록하는 경우에도 작업 내역 카테고리로 분리한다.
-    if len(parts) == 1 and stem in {"작업 내역", "작업-내역", "작업_내역"}:
-        category = "WORK"
+    # 한 파일로 누적하는 작업 기록도 작업 내역 카테고리로 분리한다.
+    if len(parts) == 1 and rel_path.stem in WORK_LOG_STEMS:
+        return "WORK"
+    return FOLDER_CATEGORY.get(top_folder, "ETC")
 
+
+def extract_number(category: str, stem: str) -> Optional[int]:
+    """
+    파일명에서 표시 번호를 읽는다. 번호를 추측하거나 새로 매기지 않는다.
+    - ADR은 'ADR-003'의 3을 사용한다. (ADR 식별자 = 표시 번호)
+    - 나머지는 '3. 제목' 형태의 앞 숫자를 사용한다.
+    """
     if category == "ADR":
-        # ADR-001, ADR‐001 (유니코드 하이픈 포함) 모두 매칭
-        adr_match = re.search(r"ADR[-\u2010](\d+)", stem)
-        order_key = adr_match.group(1).zfill(4) if adr_match else stem
-        return category, order_key
+        match = ADR_NUMBER_RE.search(stem)
+    else:
+        match = NUMBER_PREFIX_RE.match(stem)
+    return int(match.group(1)) if match else None
 
-    if category == "TS":
-        # 날짜 패턴: 2026-09-17 또는 2026‐09‐17 (유니코드 하이픈)
-        date_match = re.search(r"(\d{4})[-\u2010](\d{2})[-\u2010](\d{2})", stem)
-        order_key = "".join(date_match.groups()) if date_match else stem
-        return category, order_key
 
-    return category, stem
+def extract_date(stem: str) -> str:
+    """파일명에 들어 있는 날짜를 YYYY-MM-DD로 표시한다. 문서 생성일과는 구분한다."""
+    match = DATE_RE.search(stem)
+    return "-".join(match.groups()) if match else "-"
 
 
 def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
@@ -198,26 +223,26 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
         has_content = bool(md_path.read_text(encoding="utf-8").strip())
 
         # 폴더가 달라도 같은 페이지명은 같은 URL이 된다. 모호한 링크를 만들기
-        # 전에 중단하며, 기존 Home/Sidebar는 main에서 아직 쓰기 전이다.
+        # 전에 중단하며, 기존 Home/Sidebar는 아직 쓰기 전이다.
         rel_key = rel_path.stem.replace(" ", "-")
         collision_key = rel_key.casefold()
         if collision_key in page_sources:
             raise ValueError(f"중복 Wiki 페이지명: {page_sources[collision_key]} / {rel_path}")
         page_sources[collision_key] = rel_path
 
-        category, order_key = categorize(rel_path)
+        category = categorize(rel_path)
         title = extract_title(md_path, fallback=rel_path.stem.replace("-", " "))
         if not has_content:
             title += " (본문 없음)"
-        status = extract_status(md_path) if category == "TS" else "-"
 
         pages.append(
             WikiPage(
                 filename=rel_key,
                 title=title,
                 category=category,
-                order_key=order_key,
-                status=status,
+                number=extract_number(category, rel_path.stem),
+                date=extract_date(rel_path.stem) if category == "TS" else "-",
+                status=extract_status(md_path) if category == "TS" else "-",
                 source_path=rel_path.as_posix(),
                 has_content=has_content,
             )
@@ -226,7 +251,27 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
     return pages
 
 
-# Home과 Sidebar는 동일한 분류·정렬 결과를 사용한다.
+def find_numbering_issues(pages: list[WikiPage]) -> list[str]:
+    """
+    번호 누락·중복을 찾는다. 파일명은 사람이 직접 관리하므로
+    스크립트가 고치지 않고 경고만 한다. (--check 에서는 실패 처리)
+    """
+    issues = []
+    by_number: dict[tuple[str, int], list[str]] = defaultdict(list)
+
+    for p in pages:
+        if p.number is None:
+            issues.append(f"[번호 없음] {p.source_path} — 파일명 앞에 '숫자. '를 붙이면 해당 번호로 표시됩니다.")
+        else:
+            by_number[(p.category, p.number)].append(p.source_path)
+
+    for (category, number), paths in sorted(by_number.items()):
+        if len(paths) > 1:
+            issues.append(f"[번호 중복] {CATEGORY_HEADINGS[category]} {number}번: {', '.join(paths)}")
+    return issues
+
+
+# Home과 Sidebar는 동일한 분류·정렬·번호를 사용한다.
 CATEGORY_HEADINGS = {
     "ADR": "📝 ADR (Architecture Decision Record)",
     "PERSONAL": "📚 개인 문서",
@@ -236,36 +281,15 @@ CATEGORY_HEADINGS = {
 }
 
 
-def grouped_pages(pages: list[WikiPage]):
-    """번호는 카테고리별 표시 순번이며 ADR 식별자나 파일명을 변경하지 않는다."""
-    for category, heading in CATEGORY_HEADINGS.items():
-        members = sorted(
-            (p for p in pages if p.category == category),
-            key=lambda p: (p.order_key, p.filename),
-            reverse=category == "TS",
-        )
-        if members:
-            yield category, heading, members
-
-
-# Home과 Sidebar가 같은 분류·정렬·번호를 사용한다.
-CATEGORY_HEADINGS = {
-    "ADR": "📝 ADR (Architecture Decision Record)",
-    "PERSONAL": "📚 개인 문서",
-    "WORK": "📋 작업 내역",
-    "TS": "🔧 트러블슈팅 기록",
-    "ETC": "📎 기타",
-}
+def sort_key(page: WikiPage):
+    """파일명 번호 오름차순. 번호 없는 파일은 뒤로 보내고 파일명순으로 정렬한다."""
+    return (page.number is None, page.number or 0, page.filename)
 
 
 def grouped_pages(pages: list[WikiPage]):
-    """표시 순번만 부여하며 파일명과 ADR 식별자는 바꾸지 않는다."""
+    """카테고리별로 파일명 번호순 정렬한 결과를 돌려준다. 번호를 새로 매기지 않는다."""
     for category, heading in CATEGORY_HEADINGS.items():
-        members = sorted(
-            (p for p in pages if p.category == category),
-            key=lambda p: (p.order_key, p.filename),
-            reverse=category == "TS",
-        )
+        members = sorted((p for p in pages if p.category == category), key=sort_key)
         if members:
             yield category, heading, members
 
@@ -274,17 +298,14 @@ def build_sidebar(pages: list[WikiPage]) -> str:
     lines = ["### 📌 Home", f"- {wiki_link('Home', 'Home')}", ""]
     for _, heading, members in grouped_pages(pages):
         lines.append(f"### {heading}")
-        # 카테고리마다 번호를 1부터 다시 시작한다.
-        lines.extend(f"{i}. {wiki_link(p.title, p.filename)}" for i, p in enumerate(members, 1))
+        for p in members:
+            # Markdown 번호 목록("3. ")은 첫 번호 이후를 자동으로 1씩 증가시켜 렌더링한다.
+            # 파일명 번호에 빈 번호가 있으면 화면 번호가 달라지므로,
+            # 글머리 목록 + 이스케이프한 번호("3\.")로 파일명 번호를 그대로 표시한다.
+            prefix = f"{p.number}\\. " if p.number is not None else ""
+            lines.append(f"- {prefix}{wiki_link(p.title, p.filename)}")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
-
-
-def _date_display(order_key: str) -> str:
-    """파일명 날짜를 표시한다. 생성일과는 구분한다."""
-    if re.fullmatch(r"\d{8}", order_key):
-        return f"{order_key[:4]}-{order_key[4:6]}-{order_key[6:]}"
-    return order_key
 
 
 def build_home_table(pages: list[WikiPage]) -> str:
@@ -295,12 +316,12 @@ def build_home_table(pages: list[WikiPage]) -> str:
             lines.extend(["| 번호 | 날짜 | 제목 | 상태 |", "|---|---|---|---|"])
         else:
             lines.extend(["| 번호 | 제목 |", "|---|---|"])
-        for i, p in enumerate(members, 1):
+        for p in members:
             link = wiki_link(p.title, p.filename)
             if category == "TS":
-                lines.append(f"| {i} | {_date_display(p.order_key)} | {link} | {p.status} |")
+                lines.append(f"| {p.number_display} | {p.date} | {link} | {p.status} |")
             else:
-                lines.append(f"| {i} | {link} |")
+                lines.append(f"| {p.number_display} | {link} |")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -381,7 +402,7 @@ def verify_remote(wiki_dir: Path, pages: list[WikiPage]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="개인 Wiki 인덱스 생성 및 게시 상태 확인 (Git 쓰기 작업 없음)")
+    parser = argparse.ArgumentParser(description="Wiki 인덱스 생성 및 게시 상태 확인 (Git 쓰기 작업 없음)")
     parser.add_argument("wiki_dir", nargs="?", type=Path, default=Path(__file__).resolve().parent)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="인덱스 최신 여부 확인, 파일 수정 없음")
@@ -392,20 +413,20 @@ def main() -> None:
         print(f"[오류] 디렉터리를 찾을 수 없습니다: {wiki_dir}")
         sys.exit(1)
 
-    # 이 스크립트는 개인 Wiki 전용이다. 팀 Wiki 등 다른 경로의 공용
-    # Home/Sidebar를 인자로 받아 덮어쓰는 사고를 막는다.
+    # 스크립트가 위치한 Wiki 경로만 갱신한다.
+    # 다른 경로의 Home/Sidebar를 인자로 받아 덮어쓰는 사고를 막는다.
     if wiki_dir != Path(__file__).resolve().parent:
-        print("[오류] 이 스크립트가 위치한 개인 Wiki 경로만 갱신할 수 있습니다.")
+        print("[오류] 이 스크립트가 위치한 Wiki 경로만 갱신할 수 있습니다.")
         sys.exit(1)
 
     try:
-        # 복사된 스크립트가 다른 저장소에서 실행되어도 팀 Wiki를 보호한다.
+        # 복사된 스크립트가 다른 저장소에서 실행되어도 다른 Wiki를 보호한다.
         remote = git_read(wiki_dir, "remote", "get-url", "origin")
         if remote not in (
             "https://github.com/100-hours-a-week/KTB4-6th-Cloud.wiki.git",
             "git@github.com:100-hours-a-week/KTB4-6th-Cloud.wiki.git",
         ):
-            raise ValueError("origin이 지정된 개인 Wiki 저장소가 아닙니다. 변경하지 않습니다.")
+            raise ValueError("origin이 지정된 Wiki 저장소가 아닙니다. 변경하지 않습니다.")
         pages = scan_wiki_dir(wiki_dir)
         # 모든 검증·렌더링을 마친 후에만 파일을 쓴다.
         outputs = {
@@ -441,6 +462,13 @@ def main() -> None:
         else:
             print(f"[변경 없음] {name}")
 
+    # 번호 누락·중복은 파일명을 직접 고쳐야 하므로 목록으로 알려준다.
+    numbering_issues = find_numbering_issues(pages)
+    if numbering_issues:
+        print("\n[안내] 파일명 번호를 확인해주세요:")
+        for issue in numbering_issues:
+            print(f"  - {issue}")
+
     empty = [p for p in pages if not p.has_content]
     for page in empty:
         print(f"[본문 없음] {page.source_path} — 파일에 내용을 저장해야 합니다. 스크립트는 본문을 작성하지 않습니다.")
@@ -455,7 +483,7 @@ def main() -> None:
     print(f"\n[로컬 인덱스] {len(pages)}개 문서, 본문 없음 {len(empty)}개. 원격 게시 완료를 의미하지 않습니다.")
     print("문서 본문과 Home.md/_Sidebar.md를 함께 검토하고 커밋·푸시는 직접 진행하세요.")
     print("푸시 후 python3 generate_wiki_index.py --verify-remote로 실제 게시 상태를 확인하세요.")
-    if args.check and (stale or empty):
+    if args.check and (stale or empty or numbering_issues):
         sys.exit(1)
 
 
