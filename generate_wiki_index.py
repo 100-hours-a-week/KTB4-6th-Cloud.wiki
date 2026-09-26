@@ -25,31 +25,24 @@ GitHub Wiki 저장소(로컬 클론본)를 스캔해서
 import re
 import sys
 from pathlib import Path
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from urllib.parse import quote
 
-# 링크 타깃에서 마크다운/URL 문법과 충돌하는 문자만 최소한으로 인코딩한다.
-# urllib.parse.quote()로 경로 전체를 인코딩하면 한글까지 %EC%84%A0... 식으로
-# 다 바뀌어서 raw markdown과 git diff 가독성이 크게 떨어지므로 쓰지 않는다.
-_LINK_ENCODE_MAP = {
-    ":": "%3A",
-    "(": "%28",
-    ")": "%29",
-}
+# 개인 Wiki 전용 주소. 로컬 폴더는 분류에만 사용하고 페이지 URL에는 넣지 않는다.
+WIKI_BASE_URL = "https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki"
 
 
 def wiki_link(title: str, filename: str) -> str:
     """
-    마크다운 링크를 안전하게 생성한다.
+    페이지 파일명으로 절대 URL을 만든다. 제목 헤딩은 표시 문구에만 사용한다.
 
-    주의: 파일명(=페이지 제목)에 콜론(':')이 포함되어 있으면, 슬래시 없이
-    콜론이 먼저 나오는 상대 링크는 브라우저가 URL 스킴(mailto: 같은 것)으로
-    오인해서 링크가 깨진다. 괄호 '()' 역시 마크다운 링크 문법을 조기 종료시킨다.
-    두 문자만 percent-encoding하고 나머지(한글, '/', '·' 등)는 그대로 둔다.
+    GitHub Wiki의 실제 페이지 목록은 하위 폴더 없이 파일명으로 연결된다.
+    절대 URL과 percent-encoding으로 현재 페이지 위치 및 콜론·괄호 등의
+    Markdown/URL 해석에 영향을 받지 않게 한다.
     """
-    encoded_target = filename
-    for char, encoded in _LINK_ENCODE_MAP.items():
-        encoded_target = encoded_target.replace(char, encoded)
-    return f"[{title}]({encoded_target})"
+    encoded_target = quote(Path(filename).name.replace(" ", "-"), safe="")
+    label = title.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]").replace("|", "&#124;")
+    return f"[{label}]({WIKI_BASE_URL}/{encoded_target})"
 
 # ── 자동 생성 표를 넣을 마커 (Home.md에 미리 이 두 줄을 넣어두어야 함) ──
 MARKER_START = "<!-- AUTO:START -->"
@@ -157,6 +150,7 @@ def categorize(rel_path: Path) -> tuple[str, str]:
 
 def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
     pages: list[WikiPage] = []
+    page_sources: dict[str, Path] = {}
 
     # glob("*.md") 대신 rglob("*.md")를 써서 트러블슈팅/, ADR/ 같은
     # 하위 폴더 안의 페이지까지 재귀적으로 찾는다.
@@ -168,10 +162,23 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
         if rel_path.parent == Path(".") and rel_path.name in EXCLUDE_FILENAMES:
             continue
 
-        # 링크 타겟 & 정렬용 문자열은 확장자를 뗀 "상대 경로"를 사용한다.
-        # 예: 트러블슈팅/2026-09-17-도커-AI-서버-크래시-트러블슈팅
-        # posix 스타일(슬래시)로 통일해야 마크다운 링크에서 그대로 쓸 수 있다.
-        rel_key = rel_path.with_suffix("").as_posix()
+        # 파일명이 '_'로 시작하는 파일(예: 각 폴더의 _템플릿.md)은 깊이에 상관없이
+        # 항상 제외한다. GitHub Wiki가 _Sidebar/_Footer를 다루는 것과 같은 관례.
+        if rel_path.name.startswith("_"):
+            continue
+
+        # 빈 작업 초안은 아직 페이지 내용이 없으므로 인덱스에 올리지 않는다.
+        if not md_path.read_text(encoding="utf-8").strip():
+            print(f"[안내] 빈 문서 제외: {rel_path}")
+            continue
+
+        # 폴더가 달라도 같은 페이지명은 같은 URL이 된다. 모호한 링크를 만들기
+        # 전에 중단하며, 기존 Home/Sidebar는 main에서 아직 쓰기 전이다.
+        rel_key = rel_path.stem.replace(" ", "-")
+        collision_key = rel_key.casefold()
+        if collision_key in page_sources:
+            raise ValueError(f"중복 Wiki 페이지명: {page_sources[collision_key]} / {rel_path}")
+        page_sources[collision_key] = rel_path
 
         category, order_key = categorize(rel_path)
         title = extract_title(md_path, fallback=rel_path.stem.replace("-", " "))
@@ -196,7 +203,7 @@ def build_sidebar(pages: list[WikiPage]) -> str:
     ts_pages = sorted([p for p in pages if p.category == "TS"], key=lambda p: p.order_key, reverse=True)
     etc_pages = sorted([p for p in pages if p.category == "ETC"], key=lambda p: p.order_key)
 
-    lines = ["### 📌 Home", "- [Home](Home)", ""]
+    lines = ["### 📌 Home", f"- {wiki_link('Home', 'Home')}", ""]
 
     if adr_pages:
         lines.append("### 📝 ADR 모음")
@@ -241,7 +248,8 @@ def build_home_table(pages: list[WikiPage]) -> str:
         lines.append("| 번호 | 제목 |")
         lines.append("|---|---|")
         for p in adr_pages:
-            number = str(int(p.order_key))  # 앞의 0 패딩 제거
+            # 번호 없는 ADR도 인덱스 전체 생성을 실패시키지 않는다.
+            number = str(int(p.order_key)) if p.order_key.isdigit() else "-"
             lines.append(f"| {number} | {wiki_link(p.title, p.filename)} |")
         lines.append("")
 
@@ -314,7 +322,17 @@ def main() -> None:
         print(f"[오류] 디렉터리를 찾을 수 없습니다: {wiki_dir}")
         sys.exit(1)
 
-    pages = scan_wiki_dir(wiki_dir)
+    # 이 스크립트는 개인 Wiki 전용이다. 팀 Wiki 등 다른 경로의 공용
+    # Home/Sidebar를 인자로 받아 덮어쓰는 사고를 막는다.
+    if wiki_dir != Path(__file__).resolve().parent:
+        print("[오류] 이 스크립트가 위치한 개인 Wiki 경로만 갱신할 수 있습니다.")
+        sys.exit(1)
+
+    try:
+        pages = scan_wiki_dir(wiki_dir)
+    except ValueError as exc:
+        print(f"[오류] {exc}")
+        sys.exit(1)
     if not pages:
         print("[경고] 스캔된 .md 페이지가 없습니다. 경로를 확인해주세요.")
         sys.exit(1)
