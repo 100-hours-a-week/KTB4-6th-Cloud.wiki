@@ -17,6 +17,14 @@ GitHub Wiki 저장소(로컬 클론본)를 스캔해서
 
 이 스크립트는 문서 본문을 생성하거나 다른 폴더에서 복사하지 않습니다.
 본문은 해당 .md 파일에 저장해야 하며, 빈 문서는 인덱스에 '본문 없음'으로 표시합니다.
+카테고리는 ADR, 개인 문서, 작업 내역, 트러블슈팅, 기타로 구분합니다.
+작업 내역은 최상위 작업 내역.md 또는 작업 내역/ 하위에 작성할 수 있습니다.
+번호는 카테고리별 표시 순번이며 기존 ADR 식별자는 유지합니다.
+정렬은 ADR 번호순, 트러블슈팅 파일명 날짜 최신순, 나머지 파일명순입니다.
+
+카테고리별로 1번부터 표시하며 ADR 식별자는 유지합니다.
+개인 문서/와 작업 내역/ 폴더, 최상위 작업 내역.md를 분류합니다.
+정렬은 ADR 번호순, 트러블슈팅 파일명 날짜 최신순, 나머지 파일명순입니다.
 
 사용법 (개인 Wiki 폴더 안에서):
   python3 generate_wiki_index.py                 # 로컬 인덱스 생성
@@ -62,7 +70,9 @@ EXCLUDE_FILENAMES = {"Home.md", "_Sidebar.md", "_Footer.md"}
 # 최상위 폴더명 → 카테고리. 카테고리는 파일명 패턴이 아니라 이 폴더 구조로 정한다.
 FOLDER_CATEGORY = {
     "ADR": "ADR",
-    "인프라": "INFRA",
+    "개인 문서": "PERSONAL",
+    "인프라": "PERSONAL",  # 이전 폴더명도 같은 카테고리로 인식한다.
+    "작업 내역": "WORK",
     "트러블슈팅": "TS",
 }
 
@@ -71,7 +81,7 @@ FOLDER_CATEGORY = {
 class WikiPage:
     filename: str          # 실제 파일명 (확장자 제외) = 링크 타깃
     title: str             # 화면에 보여줄 제목 (파일 내 첫 '# ' 줄에서 추출)
-    category: str          # "ADR" / "TS"(트러블슈팅) / "INFRA" / "ETC"
+    category: str          # ADR / PERSONAL / WORK / TS / ETC
     order_key: str = ""    # 정렬용 키 (ADR 번호, 날짜 등)
     status: str = "-"      # 트러블슈팅 상태. 파일에 명시 안 되어 있으면 "-"
     source_path: str = ""  # 게시 원문 대조에는 폴더를 포함한 실제 경로가 필요하다.
@@ -134,7 +144,8 @@ def categorize(rel_path: Path) -> tuple[str, str]:
     최상위 폴더명을 기준으로 (카테고리, 정렬키) 를 반환한다.
     - ADR/ 폴더 → "ADR", 파일명의 'ADR-001' 번호로 정렬
     - 트러블슈팅/ 폴더 → "TS", 파일명의 'YYYY-MM-DD' 날짜로 정렬
-    - 인프라/ 폴더 → "INFRA", 파일명으로 정렬
+    - 개인 문서/(이전 인프라/) → "PERSONAL", 파일명으로 정렬
+    - 작업 내역/ 또는 최상위 작업 내역.md → "WORK", 파일명으로 정렬
     - 그 외(최상위에 있거나 다른 폴더) → "ETC"
     """
     parts = rel_path.parts
@@ -142,6 +153,12 @@ def categorize(rel_path: Path) -> tuple[str, str]:
     stem = rel_path.stem
 
     category = FOLDER_CATEGORY.get(top_folder, "ETC")
+    # 한 파일로 누적하는 작업 기록도 별도 카테고리에 포함한다.
+    if len(parts) == 1 and stem in {"작업 내역", "작업-내역", "작업_내역"}:
+        category = "WORK"
+    # 한 파일로 누적 기록하는 경우에도 작업 내역 카테고리로 분리한다.
+    if len(parts) == 1 and stem in {"작업 내역", "작업-내역", "작업_내역"}:
+        category = "WORK"
 
     if category == "ADR":
         # ADR-001, ADR‐001 (유니코드 하이픈 포함) 모두 매칭
@@ -209,86 +226,82 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
     return pages
 
 
+# Home과 Sidebar는 동일한 분류·정렬 결과를 사용한다.
+CATEGORY_HEADINGS = {
+    "ADR": "📝 ADR (Architecture Decision Record)",
+    "PERSONAL": "📚 개인 문서",
+    "WORK": "📋 작업 내역",
+    "TS": "🔧 트러블슈팅 기록",
+    "ETC": "📎 기타",
+}
+
+
+def grouped_pages(pages: list[WikiPage]):
+    """번호는 카테고리별 표시 순번이며 ADR 식별자나 파일명을 변경하지 않는다."""
+    for category, heading in CATEGORY_HEADINGS.items():
+        members = sorted(
+            (p for p in pages if p.category == category),
+            key=lambda p: (p.order_key, p.filename),
+            reverse=category == "TS",
+        )
+        if members:
+            yield category, heading, members
+
+
+# Home과 Sidebar가 같은 분류·정렬·번호를 사용한다.
+CATEGORY_HEADINGS = {
+    "ADR": "📝 ADR (Architecture Decision Record)",
+    "PERSONAL": "📚 개인 문서",
+    "WORK": "📋 작업 내역",
+    "TS": "🔧 트러블슈팅 기록",
+    "ETC": "📎 기타",
+}
+
+
+def grouped_pages(pages: list[WikiPage]):
+    """표시 순번만 부여하며 파일명과 ADR 식별자는 바꾸지 않는다."""
+    for category, heading in CATEGORY_HEADINGS.items():
+        members = sorted(
+            (p for p in pages if p.category == category),
+            key=lambda p: (p.order_key, p.filename),
+            reverse=category == "TS",
+        )
+        if members:
+            yield category, heading, members
+
+
 def build_sidebar(pages: list[WikiPage]) -> str:
-    adr_pages = sorted([p for p in pages if p.category == "ADR"], key=lambda p: p.order_key)
-    infra_pages = sorted([p for p in pages if p.category == "INFRA"], key=lambda p: p.order_key)
-    ts_pages = sorted([p for p in pages if p.category == "TS"], key=lambda p: p.order_key, reverse=True)
-    etc_pages = sorted([p for p in pages if p.category == "ETC"], key=lambda p: p.order_key)
-
     lines = ["### 📌 Home", f"- {wiki_link('Home', 'Home')}", ""]
-
-    if adr_pages:
-        lines.append("### 📝 ADR 모음")
-        lines += [f"- {wiki_link(p.title, p.filename)}" for p in adr_pages]
+    for _, heading, members in grouped_pages(pages):
+        lines.append(f"### {heading}")
+        # 카테고리마다 번호를 1부터 다시 시작한다.
+        lines.extend(f"{i}. {wiki_link(p.title, p.filename)}" for i, p in enumerate(members, 1))
         lines.append("")
-
-    if infra_pages:
-        lines.append("### 🏗️ 인프라")
-        lines += [f"- {wiki_link(p.title, p.filename)}" for p in infra_pages]
-        lines.append("")
-
-    if ts_pages:
-        lines.append("### 🔧 트러블슈팅 기록")
-        lines += [f"- {wiki_link(p.title, p.filename)}" for p in ts_pages]
-        lines.append("")
-
-    if etc_pages:
-        lines.append("### 📎 기타")
-        lines += [f"- {wiki_link(p.title, p.filename)}" for p in etc_pages]
-        lines.append("")
-
     return "\n".join(lines).rstrip() + "\n"
 
 
 def _date_display(order_key: str) -> str:
-    """order_key가 'YYYYMMDD' 8자리 숫자면 'YYYY-MM-DD'로, 아니면 그대로 보여준다."""
+    """파일명 날짜를 표시한다. 생성일과는 구분한다."""
     if re.fullmatch(r"\d{8}", order_key):
         return f"{order_key[:4]}-{order_key[4:6]}-{order_key[6:]}"
     return order_key
 
 
 def build_home_table(pages: list[WikiPage]) -> str:
-    adr_pages = sorted([p for p in pages if p.category == "ADR"], key=lambda p: p.order_key)
-    infra_pages = sorted([p for p in pages if p.category == "INFRA"], key=lambda p: p.order_key)
-    ts_pages = sorted([p for p in pages if p.category == "TS"], key=lambda p: p.order_key, reverse=True)
-    etc_pages = sorted([p for p in pages if p.category == "ETC"], key=lambda p: p.order_key)
-
     lines = []
-
-    if adr_pages:
-        lines.append("## 📝 ADR (Architecture Decision Record)\n")
-        lines.append("| 번호 | 제목 |")
-        lines.append("|---|---|")
-        for p in adr_pages:
-            # 번호 없는 ADR도 인덱스 전체 생성을 실패시키지 않는다.
-            number = str(int(p.order_key)) if p.order_key.isdigit() else "-"
-            lines.append(f"| {number} | {wiki_link(p.title, p.filename)} |")
+    for category, heading, members in grouped_pages(pages):
+        lines.append(f"## {heading}\n")
+        if category == "TS":
+            lines.extend(["| 번호 | 날짜 | 제목 | 상태 |", "|---|---|---|---|"])
+        else:
+            lines.extend(["| 번호 | 제목 |", "|---|---|"])
+        for i, p in enumerate(members, 1):
+            link = wiki_link(p.title, p.filename)
+            if category == "TS":
+                lines.append(f"| {i} | {_date_display(p.order_key)} | {link} | {p.status} |")
+            else:
+                lines.append(f"| {i} | {link} |")
         lines.append("")
-
-    if infra_pages:
-        lines.append("## 🏗️ 인프라\n")
-        lines.append("| 번호 | 제목 |")
-        lines.append("|---|---|")
-        for i, p in enumerate(infra_pages, start=1):
-            lines.append(f"| {i} | {wiki_link(p.title, p.filename)} |")
-        lines.append("")
-
-    if ts_pages:
-        lines.append("## 🔧 트러블슈팅 기록\n")
-        lines.append("| 번호 | 날짜 | 제목 | 상태 |")
-        lines.append("|---|---|---|---|")
-        for i, p in enumerate(ts_pages, start=1):
-            lines.append(f"| {i} | {_date_display(p.order_key)} | {wiki_link(p.title, p.filename)} | {p.status} |")
-        lines.append("")
-
-    if etc_pages:
-        lines.append("## 📎 기타\n")
-        lines.append("| 번호 | 제목 |")
-        lines.append("|---|---|")
-        for i, p in enumerate(etc_pages, start=1):
-            lines.append(f"| {i} | {wiki_link(p.title, p.filename)} |")
-        lines.append("")
-
     return "\n".join(lines).rstrip() + "\n"
 
 
