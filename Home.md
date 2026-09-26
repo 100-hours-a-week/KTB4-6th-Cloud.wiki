@@ -20,15 +20,17 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 
 | 번호 | 제목 |
 |---|---|
-| 1 | [서버 사이징 재검토 — 로컬 메모리 실측 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D) |
+| 1 | [Meety V1 SLI/SLO 설계 초안](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/SLI-SLO-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C) |
+| 2 | [서버 사이징 재검토 — 로컬 메모리 실측 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D) |
 
 ## 🔧 트러블슈팅 기록
 
 | 번호 | 날짜 | 제목 | 상태 |
 |---|---|---|---|
-| 1 | 2026-09-17 | [2026-09-17 Backend 헬스체크 - DB 연결 트러블슈팅 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-Backend-%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC---DB-%EC%97%B0%EA%B2%B0-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EA%B8%B0%EB%A1%9D) | 해결 |
-| 2 | 2026-09-17 | [2026-09-17 meety-data MySQL 메모리 튜닝](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-meety%E2%80%90data-MySQL-%EB%A9%94%EB%AA%A8%EB%A6%AC-%ED%8A%9C%EB%8B%9D) | 해결 |
-| 3 | 2026-09-17 | [2026-09-17 도커 AI 서버 크래시 트러블슈팅](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-%EB%8F%84%EC%BB%A4-AI-%EC%84%9C%EB%B2%84-%ED%81%AC%EB%9E%98%EC%8B%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) | 해결 |
-| 4 | 2026-09-17 | [2026-09-17 도커 FE 헬스체크 트러블슈팅](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-%EB%8F%84%EC%BB%A4-FE-%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) | 해결 |
+| 1 | 2026-09-18 | [2026 09 18 AI 서버 분리 (본문 없음)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026-09-18-AI-%EC%84%9C%EB%B2%84-%EB%B6%84%EB%A6%AC) | - |
+| 2 | 2026-09-17 | [2026-09-17 Backend 헬스체크 - DB 연결 트러블슈팅 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-Backend-%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC---DB-%EC%97%B0%EA%B2%B0-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EA%B8%B0%EB%A1%9D) | 해결 |
+| 3 | 2026-09-17 | [2026-09-17 meety-data MySQL 메모리 튜닝](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-meety%E2%80%90data-MySQL-%EB%A9%94%EB%AA%A8%EB%A6%AC-%ED%8A%9C%EB%8B%9D) | 해결 |
+| 4 | 2026-09-17 | [2026-09-17 도커 AI 서버 크래시 트러블슈팅](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-%EB%8F%84%EC%BB%A4-AI-%EC%84%9C%EB%B2%84-%ED%81%AC%EB%9E%98%EC%8B%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) | 해결 |
+| 5 | 2026-09-17 | [2026-09-17 도커 FE 헬스체크 트러블슈팅](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2026%E2%80%9009%E2%80%9017-%EB%8F%84%EC%BB%A4-FE-%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) | 해결 |
 
 <!-- AUTO:END -->

@@ -15,21 +15,29 @@ GitHub Wiki 저장소(로컬 클론본)를 스캔해서
   - 이 스크립트는 파일을 "생성/수정"만 합니다. git add/commit/push는
     수행하지 않으니, 결과를 확인한 뒤 직접 커밋해주세요.
 
-사용법:
-  python generate_wiki_index.py <위키_클론_경로>
+이 스크립트는 문서 본문을 생성하거나 다른 폴더에서 복사하지 않습니다.
+본문은 해당 .md 파일에 저장해야 하며, 빈 문서는 인덱스에 '본문 없음'으로 표시합니다.
 
-예시:
-  python generate_wiki_index.py ./KTB4-6th-Cloud.wiki
+사용법 (개인 Wiki 폴더 안에서):
+  python3 generate_wiki_index.py                 # 로컬 인덱스 생성
+  python3 generate_wiki_index.py --check         # 생성 결과 일치 검사, 쓰기 없음
+  python3 generate_wiki_index.py --verify-remote # 게시 원문 비교, 쓰기/게시 없음
+  python3 generate_wiki_index.py .               # 기존 경로 인자도 지원
 """
 
+import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 from dataclasses import dataclass
 from urllib.parse import quote
+from urllib.request import Request, urlopen
+from urllib.error import URLError
 
 # 개인 Wiki 전용 주소. 로컬 폴더는 분류에만 사용하고 페이지 URL에는 넣지 않는다.
 WIKI_BASE_URL = "https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki"
+RAW_BASE_URL = "https://raw.githubusercontent.com/wiki/100-hours-a-week/KTB4-6th-Cloud"
 
 
 def wiki_link(title: str, filename: str) -> str:
@@ -66,6 +74,8 @@ class WikiPage:
     category: str          # "ADR" / "TS"(트러블슈팅) / "INFRA" / "ETC"
     order_key: str = ""    # 정렬용 키 (ADR 번호, 날짜 등)
     status: str = "-"      # 트러블슈팅 상태. 파일에 명시 안 되어 있으면 "-"
+    source_path: str = ""  # 게시 원문 대조에는 폴더를 포함한 실제 경로가 필요하다.
+    has_content: bool = True
 
 
 def extract_title(md_path: Path, fallback: str) -> str:
@@ -157,9 +167,8 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
     for md_path in sorted(wiki_dir.rglob("*.md")):
         rel_path = md_path.relative_to(wiki_dir)
 
-        # Home.md, _Sidebar.md, _Footer.md는 "최상위"에 있을 때만 제외한다.
-        # (하위 폴더에 우연히 같은 이름의 파일이 있어도 그건 일반 페이지로 취급한다)
-        if rel_path.parent == Path(".") and rel_path.name in EXCLUDE_FILENAMES:
+        # 탐색용 페이지와 숨김 디렉터리는 일반 문서 인덱스에서 제외한다.
+        if rel_path.name in EXCLUDE_FILENAMES or any(p.startswith('.') for p in rel_path.parts):
             continue
 
         # 파일명이 '_'로 시작하는 파일(예: 각 폴더의 _템플릿.md)은 깊이에 상관없이
@@ -167,10 +176,9 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
         if rel_path.name.startswith("_"):
             continue
 
-        # 빈 작업 초안은 아직 페이지 내용이 없으므로 인덱스에 올리지 않는다.
-        if not md_path.read_text(encoding="utf-8").strip():
-            print(f"[안내] 빈 문서 제외: {rel_path}")
-            continue
+        # 빈 문서를 숨기지 않는다. 파일은 게시될 수 있지만 본문은 없다는 것을
+        # 목록과 실행 결과에 모두 표시해 전송 실패와 구분한다.
+        has_content = bool(md_path.read_text(encoding="utf-8").strip())
 
         # 폴더가 달라도 같은 페이지명은 같은 URL이 된다. 모호한 링크를 만들기
         # 전에 중단하며, 기존 Home/Sidebar는 main에서 아직 쓰기 전이다.
@@ -182,6 +190,8 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
 
         category, order_key = categorize(rel_path)
         title = extract_title(md_path, fallback=rel_path.stem.replace("-", " "))
+        if not has_content:
+            title += " (본문 없음)"
         status = extract_status(md_path) if category == "TS" else "-"
 
         pages.append(
@@ -191,6 +201,8 @@ def scan_wiki_dir(wiki_dir: Path) -> list[WikiPage]:
                 category=category,
                 order_key=order_key,
                 status=status,
+                source_path=rel_path.as_posix(),
+                has_content=has_content,
             )
         )
 
@@ -280,44 +292,89 @@ def build_home_table(pages: list[WikiPage]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def update_home_file(wiki_dir: Path, table_markdown: str) -> None:
+def render_home(wiki_dir: Path, table_markdown: str) -> str:
+    """쓰기 전에 마커를 검증한다. 오류 시 Sidebar만 바뀌는 부분 갱신을 막는다."""
     home_path = wiki_dir / "Home.md"
 
     if not home_path.exists():
-        print(f"[경고] {home_path} 가 없습니다. 새로 만듭니다.")
-        home_path.write_text(
-            f"# Home\n\n{MARKER_START}\n{table_markdown}\n{MARKER_END}\n",
-            encoding="utf-8",
-        )
-        return
+        return f"# Home\n\n{MARKER_START}\n{table_markdown}\n{MARKER_END}\n"
 
     text = home_path.read_text(encoding="utf-8")
 
-    if MARKER_START not in text or MARKER_END not in text:
-        print(
-            f"[경고] Home.md에 {MARKER_START} / {MARKER_END} 마커가 없어서 "
-            "자동 교체를 건너뜁니다. 아래 표를 원하는 위치에 직접 붙여넣어 주세요.\n"
-        )
-        print(table_markdown)
-        return
+    if (text.count(MARKER_START) != 1 or text.count(MARKER_END) != 1
+            or text.index(MARKER_START) > text.index(MARKER_END)):
+        raise ValueError("Home.md에는 AUTO:START → AUTO:END 마커가 순서대로 한 쌍 있어야 합니다. 파일을 변경하지 않았습니다.")
 
     pattern = re.compile(
         re.escape(MARKER_START) + r".*?" + re.escape(MARKER_END),
         re.DOTALL,
     )
     new_section = f"{MARKER_START}\n{table_markdown}\n{MARKER_END}"
-    updated_text = pattern.sub(new_section, text)
+    # 치환 문자열의 역슬래시를 정규식 escape로 재해석하지 않는다.
+    return pattern.sub(lambda _: new_section, text)
 
-    home_path.write_text(updated_text, encoding="utf-8")
-    print(f"[완료] {home_path} 갱신됨")
+
+def git_read(wiki_dir: Path, *args: str) -> str:
+    """상태 확인만 수행한다. add/commit/fetch/push는 호출하지 않는다."""
+    result = subprocess.run(
+        ["git", "-C", str(wiki_dir), *args], capture_output=True,
+        text=True, timeout=30, check=True,
+    )
+    return result.stdout.strip()
+
+
+def verify_remote(wiki_dir: Path, pages: list[WikiPage]) -> bool:
+    """기본 브랜치와 게시된 Markdown 원문을 비교한다. HTTP 200만으로 성공 처리하지 않는다."""
+    refs = git_read(wiki_dir, "ls-remote", "--symref", "origin", "HEAD")
+    branch_match = re.search(r"^ref: refs/heads/(.+)\s+HEAD$", refs, re.M)
+    commit_match = re.search(r"^([0-9a-f]{40,64})\s+HEAD$", refs, re.M)
+    if not branch_match or not commit_match:
+        raise ValueError("원격 Wiki 기본 브랜치를 확인할 수 없습니다.")
+    branch, remote_commit = branch_match.group(1), commit_match.group(1)
+    local_branch = git_read(wiki_dir, "branch", "--show-current") or "detached HEAD"
+    local_commit = git_read(wiki_dir, "rev-parse", "HEAD")
+    ok = True
+    print(f"[게시 브랜치] 원격 {branch} ({remote_commit[:8]}) / 로컬 {local_branch} ({local_commit[:8]})")
+    if local_branch != branch or local_commit != remote_commit:
+        print("[주의] 로컬과 게시 기본 브랜치가 다릅니다. 다른 브랜치에 푸시해도 Wiki 화면에는 반영되지 않을 수 있습니다.")
+        ok = False
+
+    # 인덱스뿐 아니라 원본 본문도 바이트 단위로 대조한다.
+    for rel_path in ["Home.md", "_Sidebar.md", *(p.source_path for p in pages)]:
+        local_path = wiki_dir / rel_path
+        if not local_path.exists():
+            print(f"[로컬 없음] {rel_path}")
+            ok = False
+            continue
+        request = Request(
+            f"{RAW_BASE_URL}/{quote(rel_path, safe='/')}",
+            headers={"Cache-Control": "no-cache", "User-Agent": "Meety-Wiki-Check"},
+        )
+        try:
+            with urlopen(request, timeout=15) as response:
+                remote = response.read()
+            if remote != local_path.read_bytes():
+                print(f"[게시본 다름] {rel_path} — 로컬 {local_path.stat().st_size}B / 게시본 {len(remote)}B")
+                ok = False
+            elif not remote.strip():
+                print(f"[본문 없음] {rel_path} — 로컬·게시본 모두 비어 있음")
+                ok = False
+            else:
+                print(f"[게시 원문 일치] {rel_path}")
+        except (URLError, TimeoutError, OSError) as exc:
+            print(f"[확인 실패] {rel_path}: {exc}")
+            ok = False
+    return ok
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        print("사용법: python generate_wiki_index.py <위키_클론_경로>")
-        sys.exit(1)
-
-    wiki_dir = Path(sys.argv[1]).resolve()
+    parser = argparse.ArgumentParser(description="개인 Wiki 인덱스 생성 및 게시 상태 확인 (Git 쓰기 작업 없음)")
+    parser.add_argument("wiki_dir", nargs="?", type=Path, default=Path(__file__).resolve().parent)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="인덱스 최신 여부 확인, 파일 수정 없음")
+    mode.add_argument("--verify-remote", action="store_true", help="기본 브랜치·게시 Markdown 원문 비교, 파일 수정 없음")
+    args = parser.parse_args()
+    wiki_dir = args.wiki_dir.resolve()
     if not wiki_dir.is_dir():
         print(f"[오류] 디렉터리를 찾을 수 없습니다: {wiki_dir}")
         sys.exit(1)
@@ -329,20 +386,51 @@ def main() -> None:
         sys.exit(1)
 
     try:
+        # 복사된 스크립트가 다른 저장소에서 실행되어도 팀 Wiki를 보호한다.
+        remote = git_read(wiki_dir, "remote", "get-url", "origin")
+        if remote not in (
+            "https://github.com/100-hours-a-week/KTB4-6th-Cloud.wiki.git",
+            "git@github.com:100-hours-a-week/KTB4-6th-Cloud.wiki.git",
+        ):
+            raise ValueError("origin이 지정된 개인 Wiki 저장소가 아닙니다. 변경하지 않습니다.")
         pages = scan_wiki_dir(wiki_dir)
-    except ValueError as exc:
+        # 모든 검증·렌더링을 마친 후에만 파일을 쓴다.
+        outputs = {
+            "Home.md": render_home(wiki_dir, build_home_table(pages)),
+            "_Sidebar.md": build_sidebar(pages),
+        }
+        branch = git_read(wiki_dir, "branch", "--show-current") or "detached HEAD"
+        print(f"[로컬 브랜치] {branch} — 원격 기본 브랜치는 --verify-remote로 확인")
+        if args.verify_remote:
+            current = all((wiki_dir / name).exists() and (wiki_dir / name).read_text(encoding='utf-8') == body for name, body in outputs.items())
+            if not current:
+                print("[인덱스 오래됨] 먼저 옵션 없이 실행해 Home/Sidebar를 갱신하세요.")
+            verified = verify_remote(wiki_dir, pages)
+            print("[검사 완료] Git 쓰기·게시 작업은 수행하지 않았습니다.")
+            sys.exit(0 if current and verified else 1)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
         print(f"[오류] {exc}")
         sys.exit(1)
     if not pages:
         print("[경고] 스캔된 .md 페이지가 없습니다. 경로를 확인해주세요.")
         sys.exit(1)
 
-    sidebar_md = build_sidebar(pages)
-    (wiki_dir / "_Sidebar.md").write_text(sidebar_md, encoding="utf-8")
-    print(f"[완료] {wiki_dir / '_Sidebar.md'} 생성/갱신됨")
+    stale = False
+    for name, body in outputs.items():
+        path = wiki_dir / name
+        same = path.exists() and path.read_text(encoding="utf-8") == body
+        if args.check:
+            print(f"[{'최신' if same else '갱신 필요'}] {name}")
+            stale |= not same
+        elif not same:
+            path.write_text(body, encoding="utf-8")
+            print(f"[로컬 갱신] {name}")
+        else:
+            print(f"[변경 없음] {name}")
 
-    home_table_md = build_home_table(pages)
-    update_home_file(wiki_dir, home_table_md)
+    empty = [p for p in pages if not p.has_content]
+    for page in empty:
+        print(f"[본문 없음] {page.source_path} — 파일에 내용을 저장해야 합니다. 스크립트는 본문을 작성하지 않습니다.")
 
     # 상태가 확인되지 않은 트러블슈팅 항목은 목록으로 알려줌
     unresolved = [p for p in pages if p.category == "TS" and p.status == "-"]
@@ -351,7 +439,11 @@ def main() -> None:
         for p in unresolved:
             print(f"  - {p.title}  →  파일에 '## 상태' 섹션을 추가하고 그 아래 한 줄로 상태값을 적어주세요")
 
-    print("\n변경 사항을 확인한 뒤 git add/commit/push는 직접 진행해주세요.")
+    print(f"\n[로컬 인덱스] {len(pages)}개 문서, 본문 없음 {len(empty)}개. 원격 게시 완료를 의미하지 않습니다.")
+    print("문서 본문과 Home.md/_Sidebar.md를 함께 검토하고 커밋·푸시는 직접 진행하세요.")
+    print("푸시 후 python3 generate_wiki_index.py --verify-remote로 실제 게시 상태를 확인하세요.")
+    if args.check and (stale or empty):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
