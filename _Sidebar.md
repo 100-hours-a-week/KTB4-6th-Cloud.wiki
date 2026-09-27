@@ -13,7 +13,11 @@
 
 ### 📚 개인 문서
 - 1\. [서버 사이징 재검토 — 로컬 메모리 실측 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D)
-- 2\. [Meety V1 SLI/SLO 설계 초안](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2.-SLI-SLO-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
+- 2\. [Meety V1 서비스 수준 지표 및 목표](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2.-V1-%ED%95%B5%EC%8B%AC-%EA%B8%B0%EB%8A%A5%EA%B3%BC-%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%8A%B9%EC%84%B1)
+- 3\. [3. SLI SLO 최종 문서 (본문 없음)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/3.-SLI-SLO-%EC%B5%9C%EC%A2%85-%EB%AC%B8%EC%84%9C)
+
+### 📋 작업 내역
+- [YYYY-MM-DD 작업 내역](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/09.27-%EC%9E%91%EC%97%85%EB%82%B4%EC%97%AD)
 
 ### 🔧 트러블슈팅 기록
 - 1\. [2026-09-17 meety-data MySQL 메모리 튜닝](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-2026%E2%80%9009%E2%80%9017-meety%E2%80%90data-MySQL-%EB%A9%94%EB%AA%A8%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
