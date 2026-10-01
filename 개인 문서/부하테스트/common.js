@@ -49,6 +49,10 @@ export function loadConfig(scenario) {
   const fixturePath = __ENV.FIXTURE_FILE || './fixtures.local.json';
   const fixtures = new SharedArray(`meety-${scenario}`, function () {
     const parsed = JSON.parse(open(fixturePath));
+    // 자원 준비가 중간에 실패한 fixture로 일부 사용자만 시험하는 일을 막는다.
+    if (parsed.preparation && parsed.preparation.complete !== true) {
+      throw new Error('Resource preparation is incomplete; check preparation before running k6');
+    }
     return parsed[scenario] || [];
   });
   const count = LEVEL_COUNTS[level][scenario];
