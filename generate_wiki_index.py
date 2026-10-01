@@ -30,10 +30,17 @@ GitHub Wiki 저장소(로컬 클론본)를 스캔해서
   - 같은 카테고리 안에서 번호가 겹치면 경고합니다.
 
 사용법 (Wiki 클론 폴더 안에서):
-  python3 generate_wiki_index.py                 # 로컬 인덱스 생성
-  python3 generate_wiki_index.py --check         # 생성 결과 일치 검사, 쓰기 없음
-  python3 generate_wiki_index.py --verify-remote # 게시 원문 비교, 쓰기/게시 없음
-  python3 generate_wiki_index.py .               # 기존 경로 인자도 지원
+  # 로컬 인덱스 생성
+  python3 generate_wiki_index.py
+
+  # 생성 결과 일치 검사, 쓰기 없음
+  python3 generate_wiki_index.py --check
+
+  # 게시 원문 비교, 쓰기/게시 없음
+  python3 generate_wiki_index.py --verify-remote
+
+  # 기존 경로 인자도 지원
+  python3 generate_wiki_index.py .
 """
 
 import argparse

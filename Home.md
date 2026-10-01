@@ -25,7 +25,8 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 3 | [Meety V1 SLI/SLO](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/3.-SLI-SLO-%EC%B5%9C%EC%A2%85-%EB%AC%B8%EC%84%9C) |
 | 4 | [클라우드 레포 이슈·PR 관리 규칙 정리](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/4.-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%A0%88%ED%8F%AC-%EA%B4%80%EB%A6%AC-%EA%B7%9C%EC%B9%99) |
 | 5 | [Meety V1 요청별 부하테스트 시나리오 초안](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EC%84%A4%EA%B3%84) |
-| 6 | [Meety V1 부하테스트 k6 코드 설명](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/6.-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%B4%88%EC%95%88) |
+| 6 | [Meety V1 k6 요청별 부하테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/6.-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%B4%88%EC%95%88) |
+| 7 | [Meety 회의 E2E 테스트 시나리오](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/7.-E2E-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4) |
 
 ## 📋 작업 내역
 
@@ -42,5 +43,6 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 3 | 2026-09-17 | [2026-09-17 도커 FE 헬스체크 트러블슈팅](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/3.-2026%E2%80%9009%E2%80%9017-%EB%8F%84%EC%BB%A4-FE-%ED%97%AC%EC%8A%A4%EC%B2%B4%ED%81%AC-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) | 해결 |
 | 4 | 2026-09-17 | [2026-09-17 도커 AI 서버 크래시 트러블슈팅](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/4.-2026%E2%80%9009%E2%80%9017-%EB%8F%84%EC%BB%A4-AI-%EC%84%9C%EB%B2%84-%ED%81%AC%EB%9E%98%EC%8B%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) | 해결 |
 | 5 | 2026-09-18 | [5. 2026 09 18 AI 서버 분리 (본문 없음)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-2026-09-18-AI-%EC%84%9C%EB%B2%84-%EB%B6%84%EB%A6%AC) | - |
+| - | 2026-09-30 | [2026-09-30 \[스테이징 도메인 DNS 조회 시 NXDOMAIN 발생\]](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/6.2026-09-30-%5B%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%95-%EB%8F%84%EB%A9%94%EC%9D%B8-DNS-%EC%A1%B0%ED%9A%8C-%EC%8B%9C-NXDOMAIN-%EB%B0%9C%EC%83%9D%5D) | 해결 |
 
 <!-- AUTO:END -->
