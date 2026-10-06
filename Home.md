@@ -22,8 +22,8 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 |---|---|
 | 1 | [서버 사이징 재검토 — 로컬 메모리 실측 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D) |
 | 2 | [Meety V1 SLI/SLO 설계 근거](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2.-SLI-SLO-%EC%84%A4%EA%B3%84-%EA%B7%BC%EA%B1%B0) |
-| 3 | [Meety V1 SLI/SLO](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/3.-SLI-SLO-%EC%B5%9C%EC%A2%85-%EB%AC%B8%EC%84%9C) |
-| 4 | [클라우드 레포 이슈·PR 관리 규칙 정리](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/4.-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%A0%88%ED%8F%AC-%EA%B4%80%EB%A6%AC-%EA%B7%9C%EC%B9%99) |
+| 3 | [클라우드 레포 이슈와 PR 관리 규칙 정리](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/3.-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%A0%88%ED%8F%AC-%EA%B4%80%EB%A6%AC-%EA%B7%9C%EC%B9%99) |
+| 4 | [Meety V1 SLI/SLO](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/4.-SLI-SLO-%EC%B5%9C%EC%A2%85-%EB%AC%B8%EC%84%9C) |
 | 5 | [Meety V1 요청별 부하테스트 시나리오 초안](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EC%84%A4%EA%B3%84) |
 | 6 | [Meety V1 k6 요청별 부하테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/6.-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%B4%88%EC%95%88) |
 | 7 | [Meety 회의 E2E 테스트 시나리오](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/7.-E2E-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4) |
