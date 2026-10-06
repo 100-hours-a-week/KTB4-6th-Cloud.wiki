@@ -24,8 +24,8 @@
 - 1\. [2026-10-03 환경변수 파라미터 스토어로 저장 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-10.03-%ED%99%98%EA%B2%BD%EB%B3%80%EC%88%98-Parameter-Store-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 - 2\. [2026-10-04 dev-MySQL 조회 권한 추가](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2.-10.04-dev-MySQL-%EC%A1%B0%ED%9A%8C-%EA%B6%8C%ED%95%9C-%EC%B6%94%EA%B0%80)
 - 3\. [2026-10-02 ~ 10-05 AI 의존성 없는 부하테스트 50팀, 100팀](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/3.-10.02-AI-%EC%9D%98%EC%A1%B4%EC%84%B1-%EC%97%86%EB%8A%94-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-50%ED%8C%80-100%ED%8C%80)
-- 4\. [2026-10-06 AI 목업 회의 부하테스트 15팀, 20팀, 50팀](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/4.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-15%ED%8C%80-20%ED%8C%80-50%ED%8C%80)
-- 5\. [2026-10-06 AI 목업 적용 및 한 팀 회의 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
+- 4\. [2026-10-06 AI 목업 적용 및 한 팀 회의 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/4.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
+- 5\. [2026-10-06 AI 목업 회의 부하테스트 15팀, 20팀, 50팀](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-15%ED%8C%80-20%ED%8C%80-50%ED%8C%80)
 
 ### 🔧 트러블슈팅 기록
 - 1\. [2026-09-17 meety-data MySQL 메모리 튜닝](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-2026%E2%80%9009%E2%80%9017-meety%E2%80%90data-MySQL-%EB%A9%94%EB%AA%A8%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
