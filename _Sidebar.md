@@ -10,6 +10,7 @@
 - 6\. [ADR-006: Redis 도입 여부](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90006%3A-Redis-%EB%8F%84%EC%9E%85-%EC%97%AC%EB%B6%80)
 - 7\. [ADR-007: CI 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90007%3A-CI-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95)
 - 8\. [ADR-008: Nginx 배포 방식 (이미지 관리 전략)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90008%3A-Nginx-%EB%B0%B0%ED%8F%AC-%EB%B0%A9%EC%8B%9D-%28%EC%9D%B4%EB%AF%B8%EC%A7%80-%EA%B4%80%EB%A6%AC-%EC%A0%84%EB%9E%B5%29)
+- 9\. [ADR-009: IaC 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90009%3A-IaC-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95)
 
 ### 📚 개인 문서
 - 1\. [서버 사이징 재검토 — 로컬 메모리 실측 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D)
