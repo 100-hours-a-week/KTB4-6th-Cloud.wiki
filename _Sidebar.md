@@ -31,6 +31,7 @@
 - 4\. [2026-10-06 AI 목업 적용 및 한 팀 회의 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/4.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
 - 5\. [2026-10-06 AI 목업 회의 부하테스트 15팀, 20팀, 50팀](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-15%ED%8C%80-20%ED%8C%80-50%ED%8C%80)
 - 6\. [2026-10-06 AI 목업 회의 부하테스트 50팀 (녹음 연결 상한 변경 후)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/6.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-50%ED%8C%80-%EC%97%B0%EA%B2%B0-%EC%83%81%ED%95%9C-%EB%B3%80%EA%B2%BD-%ED%9B%84)
+- 7\. [2026-10-08 V2 서울 네트워크, ALB, ECS 구성](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/7.-10.08-V2-%EC%84%9C%EC%9A%B8-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-ALB-ECS-%EA%B5%AC%EC%84%B1)
 
 ### 🔧 트러블슈팅 기록
 - 1\. [2026-09-17 meety-data MySQL 메모리 튜닝](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-2026%E2%80%9009%E2%80%9017-meety%E2%80%90data-MySQL-%EB%A9%94%EB%AA%A8%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
