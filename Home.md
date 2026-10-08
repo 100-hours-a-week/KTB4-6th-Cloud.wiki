@@ -29,6 +29,7 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 5 | [Meety V1 요청별 부하테스트 시나리오 초안](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EC%84%A4%EA%B3%84) |
 | 6 | [Meety V1 k6 요청별 부하테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/6.-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%B4%88%EC%95%88) |
 | 7 | [Meety 회의 E2E 테스트 시나리오](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/7.-E2E-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4) |
+| 8 | [V2 작업 계획](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/8.-V2-%EC%9E%91%EC%97%85-%EA%B3%84%ED%9A%8D) |
 
 ## 📋 작업 내역
 
