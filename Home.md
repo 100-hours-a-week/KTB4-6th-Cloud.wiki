@@ -43,6 +43,9 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 5 | [2026-10-06 AI 목업 회의 부하테스트 15팀, 20팀, 50팀](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/5.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-15%ED%8C%80-20%ED%8C%80-50%ED%8C%80) |
 | 6 | [2026-10-06 AI 목업 회의 부하테스트 50팀 (녹음 연결 상한 변경 후)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/6.-10.06-AI-%EB%AA%A9%EC%97%85-%ED%9A%8C%EC%9D%98-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-50%ED%8C%80-%EC%97%B0%EA%B2%B0-%EC%83%81%ED%95%9C-%EB%B3%80%EA%B2%BD-%ED%9B%84) |
 | 7 | [2026-10-08 V2 서울 네트워크, ALB, ECS 구성](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/7.-10.08-V2-%EC%84%9C%EC%9A%B8-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-ALB-ECS-%EA%B5%AC%EC%84%B1) |
+| 8 | [2026-10-09 V2 staging private 네트워크, FE/NAT, DB/Redis 구성](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/8.-10.09-V2-staging-private-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-FE-NAT-DB-Redis-%EA%B5%AC%EC%84%B1) |
+| 9 | [2026-10-10 V2 staging BE ECS, FE, AI 구성](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/9.-10.10-V2-staging-BE-ECS-FE-AI-%EA%B5%AC%EC%84%B1) |
+| 10 | [2026-10-11 V2 staging CI/CD 무중단 배포와 BE 서비스 분리](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-10.11-V2-staging-CICD-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC%EC%99%80-BE-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%84%EB%A6%AC) |
 
 ## 🔧 트러블슈팅 기록
 
@@ -58,5 +61,6 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 8 | 2026-10-02 | [2026-10-02 서버 메모리 부족으로 BE 컨테이너 반복 재시작](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/8.-2026-10-02-%EC%84%9C%EB%B2%84-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EB%B6%80%EC%A1%B1%EC%9C%BC%EB%A1%9C-BE-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88-%EB%B0%98%EB%B3%B5-%EC%9E%AC%EC%8B%9C%EC%9E%91) | 진행중 |
 | 9 | 2026-10-04 | [2026-10-04 SSM 포트 포워딩으로 dev MySQL 접속 실패](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/9.-2026-10-04-SSM-%ED%8F%AC%ED%8A%B8-%ED%8F%AC%EC%9B%8C%EB%94%A9%EC%9C%BC%EB%A1%9C-dev-MySQL-%EC%A0%91%EC%86%8D-%EC%8B%A4%ED%8C%A8) | 해결 |
 | 10 | 2026-10-07 | [2026-10-07 GitHub Actions 배포 경로 IAM 권한 과다](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-2026-10-07-GitHub-Actions-%EB%B0%B0%ED%8F%AC-%EA%B2%BD%EB%A1%9C-IAM-%EA%B6%8C%ED%95%9C-%EA%B3%BC%EB%8B%A4) | 해결 |
+| 11 | 2026-10-11 | [2026-10-11 오하이오에서 서울로 DB 무중단 이전 방식 검토](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-2026-10-11-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%EC%97%90%EC%84%9C-%EC%84%9C%EC%9A%B8%EB%A1%9C-DB-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EC%9D%B4%EC%A0%84-%EB%B0%A9%EC%8B%9D-%EA%B2%80%ED%86%A0) | 진행중 |
 
 <!-- AUTO:END -->
