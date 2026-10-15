@@ -18,6 +18,7 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 9 | [ADR-009: IaC 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90009%3A-IaC-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95) |
 | 10 | [ADR-010: 5단계 운영 플랫폼 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90010%3A-5%EB%8B%A8%EA%B3%84-%EC%9A%B4%EC%98%81-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%84%A0%EC%A0%95) |
 | 11 | [ADR-011: V2 리전 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90011%3A-V2-%EB%A6%AC%EC%A0%84-%EC%84%A0%EC%A0%95) |
+| - | [ADR-0012: 실시간 회의를 유지하는 DB 이전 방식 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/0012-db-migration-routing-and-replication) |
 
 ## 📚 개인 문서
 
@@ -64,5 +65,6 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 9 | 2026-10-04 | [2026-10-04 SSM 포트 포워딩으로 dev MySQL 접속 실패](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/9.-2026-10-04-SSM-%ED%8F%AC%ED%8A%B8-%ED%8F%AC%EC%9B%8C%EB%94%A9%EC%9C%BC%EB%A1%9C-dev-MySQL-%EC%A0%91%EC%86%8D-%EC%8B%A4%ED%8C%A8) | 해결 |
 | 10 | 2026-10-07 | [2026-10-07 GitHub Actions 배포 경로 IAM 권한 과다](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-2026-10-07-GitHub-Actions-%EB%B0%B0%ED%8F%AC-%EA%B2%BD%EB%A1%9C-IAM-%EA%B6%8C%ED%95%9C-%EA%B3%BC%EB%8B%A4) | 해결 |
 | 11 | 2026-10-11 | [2026-10-11 오하이오에서 서울로 DB 무중단 이전 방식 검토](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-2026-10-11-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%EC%97%90%EC%84%9C-%EC%84%9C%EC%9A%B8%EB%A1%9C-DB-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EC%9D%B4%EC%A0%84-%EB%B0%A9%EC%8B%9D-%EA%B2%80%ED%86%A0) | - |
+| 12 | 2026-10-14 | [2026-10-14 DB 이전 리허설에서 실시간 회의를 제외한 문제](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-2026-10-14-DB-%EC%9D%B4%EC%A0%84-%EB%A6%AC%ED%97%88%EC%84%A4%EC%97%90%EC%84%9C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%ED%9A%8C%EC%9D%98%EB%A5%BC-%EC%A0%9C%EC%99%B8%ED%95%9C-%EB%AC%B8%EC%A0%9C) | 진행중 — 이전 방향 변경, 실시간 회의를 포함한 리허설 필요 |
 
 <!-- AUTO:END -->
