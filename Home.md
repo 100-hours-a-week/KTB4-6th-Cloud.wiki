@@ -34,6 +34,7 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 8 | [V2 작업 계획](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/8.-V2-%EC%9E%91%EC%97%85-%EA%B3%84%ED%9A%8D) |
 | 9 | [DB 무중단 이전 리허설 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/9.-DB-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EC%9D%B4%EC%A0%84-%EB%A6%AC%ED%97%88%EC%84%A4-%ED%85%8C%EC%8A%A4%ED%8A%B8) |
 | 10 | [실시간 회의를 유지하는 DB 이전 방식 비교](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-%EC%8B%A4%EC%8B%9C%EA%B0%84-%ED%9A%8C%EC%9D%98%EB%A5%BC-%EC%9C%A0%EC%A7%80%ED%95%98%EB%8A%94-DB-%EC%9D%B4%EC%A0%84-%EB%B0%A9%EC%8B%9D-%EB%B9%84%EA%B5%90) |
+| 11 | [DB 이전 롤백과 정합성 검증 계획](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-DB-%EC%9D%B4%EC%A0%84-%EB%A1%A4%EB%B0%B1%EA%B3%BC-%EC%A0%95%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D-%EA%B3%84%ED%9A%8D) |
 
 ## 📋 작업 내역
 
