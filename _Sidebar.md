@@ -27,6 +27,7 @@
 - 9\. [DB 무중단 이전 리허설 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/9.-DB-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EC%9D%B4%EC%A0%84-%EB%A6%AC%ED%97%88%EC%84%A4-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 - 10\. [실시간 회의를 유지하는 DB 이전 방식 비교](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-%EC%8B%A4%EC%8B%9C%EA%B0%84-%ED%9A%8C%EC%9D%98%EB%A5%BC-%EC%9C%A0%EC%A7%80%ED%95%98%EB%8A%94-DB-%EC%9D%B4%EC%A0%84-%EB%B0%A9%EC%8B%9D-%EB%B9%84%EA%B5%90)
 - 11\. [DB 이전 롤백과 정합성 검증 계획](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-DB-%EC%9D%B4%EC%A0%84-%EB%A1%A4%EB%B0%B1%EA%B3%BC-%EC%A0%95%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D-%EA%B3%84%ED%9A%8D)
+- 12\. [오하이오 DB 마이그레이션 테스트 (REST)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%28REST%29)
 
 ### 📋 작업 내역
 - 1\. [2026-10-03 환경변수 파라미터 스토어로 저장 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-10.03-%ED%99%98%EA%B2%BD%EB%B3%80%EC%88%98-Parameter-Store-%ED%85%8C%EC%8A%A4%ED%8A%B8)
@@ -53,3 +54,4 @@
 - 10\. [2026-10-07 GitHub Actions 배포 경로 IAM 권한 과다](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-2026-10-07-GitHub-Actions-%EB%B0%B0%ED%8F%AC-%EA%B2%BD%EB%A1%9C-IAM-%EA%B6%8C%ED%95%9C-%EA%B3%BC%EB%8B%A4)
 - 11\. [2026-10-11 오하이오에서 서울로 DB 무중단 이전 방식 검토](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-2026-10-11-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%EC%97%90%EC%84%9C-%EC%84%9C%EC%9A%B8%EB%A1%9C-DB-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EC%9D%B4%EC%A0%84-%EB%B0%A9%EC%8B%9D-%EA%B2%80%ED%86%A0)
 - 12\. [2026-10-14 DB 이전 리허설에서 실시간 회의를 제외한 문제](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-2026-10-14-DB-%EC%9D%B4%EC%A0%84-%EB%A6%AC%ED%97%88%EC%84%A4%EC%97%90%EC%84%9C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%ED%9A%8C%EC%9D%98%EB%A5%BC-%EC%A0%9C%EC%99%B8%ED%95%9C-%EB%AC%B8%EC%A0%9C)
+- 13\. [오하이오 DB 마이그레이션 테스트 (REST)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/13.-2026-10-18-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%A0%84%ED%99%98%EA%B3%BC-%EA%B2%B9%EC%B9%9C-%ED%9A%8C%EC%9D%98%EC%9D%98-%EC%A0%84%EC%82%AC-%EB%88%84%EB%9D%BD)
