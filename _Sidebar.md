@@ -29,7 +29,8 @@
 - 11\. [DB 이전 롤백과 정합성 검증 계획](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-DB-%EC%9D%B4%EC%A0%84-%EB%A1%A4%EB%B0%B1%EA%B3%BC-%EC%A0%95%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D-%EA%B3%84%ED%9A%8D)
 - 12\. [오하이오 DB 마이그레이션 테스트 (REST)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%28REST%29)
 - 13\. [오하이오 DB 마이그레이션 테스트 (실시간 전사 포함)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/13.-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%28%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%A0%84%EC%82%AC-%ED%8F%AC%ED%95%A8%29)
-- 14\. [서울 DB 마이그레이션 고부하 테스트: Hikari 풀 포화 분석](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/14.-%EC%84%9C%EC%9A%B8-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%EA%B3%A0%EB%B6%80%ED%95%98-Hikari-%ED%92%80-%ED%8F%AC%ED%99%94-%EB%B6%84%EC%84%9D)
+- 14\. [서울 DB 마이그레이션 고부하 테스트: Hikari 풀 포화](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/14.-%EC%84%9C%EC%9A%B8-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%EA%B3%A0%EB%B6%80%ED%95%98-Hikari-%ED%92%80-%ED%8F%AC%ED%99%94-%EB%B6%84%EC%84%9D)
+- 15\. [데이터베이스 마이그레이션 설계와 리전별 리허설](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/15.-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%EC%84%A4%EA%B3%84%EC%99%80-%EB%A6%AC%EC%A0%84%EB%B3%84-%EB%A6%AC%ED%97%88%EC%84%A4)
 
 ### 📋 작업 내역
 - 1\. [2026-10-03 환경변수 파라미터 스토어로 저장 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-10.03-%ED%99%98%EA%B2%BD%EB%B3%80%EC%88%98-Parameter-Store-%ED%85%8C%EC%8A%A4%ED%8A%B8)
