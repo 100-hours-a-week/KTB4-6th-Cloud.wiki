@@ -45,6 +45,8 @@
 - 8\. [2026-10-09 V2 staging private 네트워크, FE/NAT, DB/Redis 구성](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/8.-10.09-V2-staging-private-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-FE-NAT-DB-Redis-%EA%B5%AC%EC%84%B1)
 - 9\. [2026-10-10 V2 staging BE ECS, FE, AI 구성](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/9.-10.10-V2-staging-BE-ECS-FE-AI-%EA%B5%AC%EC%84%B1)
 - 10\. [2026-10-11 V2 staging CI/CD 무중단 배포와 BE 서비스 분리](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-10.11-V2-staging-CICD-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC%EC%99%80-BE-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%84%EB%A6%AC)
+- 11\. [2026-10-25 BE CI/CD 중복 빌드 제거와 staging 배포 병렬화](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-10.25-BE-CICD-%EC%A4%91%EB%B3%B5-%EB%B9%8C%EB%93%9C-%EC%A0%9C%EA%B1%B0%EC%99%80-staging-%EB%B0%B0%ED%8F%AC-%EB%B3%91%EB%A0%AC%ED%99%94)
+- 12\. [2026-10-25 점검 화면과 허용 IP 기반 운영 전환](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-10.25-%EC%A0%90%EA%B2%80-%ED%99%94%EB%A9%B4%EA%B3%BC-%ED%97%88%EC%9A%A9-IP-%EA%B8%B0%EB%B0%98-%EC%9A%B4%EC%98%81-%EC%A0%84%ED%99%98)
 
 ### 🔧 트러블슈팅 기록
 - 1\. [2026-09-17 meety-data MySQL 메모리 튜닝](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-2026%E2%80%9009%E2%80%9017-meety%E2%80%90data-MySQL-%EB%A9%94%EB%AA%A8%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
@@ -60,3 +62,4 @@
 - 11\. [2026-10-11 오하이오에서 서울로 DB 무중단 이전 방식 검토](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-2026-10-11-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%EC%97%90%EC%84%9C-%EC%84%9C%EC%9A%B8%EB%A1%9C-DB-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EC%9D%B4%EC%A0%84-%EB%B0%A9%EC%8B%9D-%EA%B2%80%ED%86%A0)
 - 12\. [2026-10-14 DB 이전 리허설에서 실시간 회의를 제외한 문제](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-2026-10-14-DB-%EC%9D%B4%EC%A0%84-%EB%A6%AC%ED%97%88%EC%84%A4%EC%97%90%EC%84%9C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%ED%9A%8C%EC%9D%98%EB%A5%BC-%EC%A0%9C%EC%99%B8%ED%95%9C-%EB%AC%B8%EC%A0%9C)
 - 13\. [오하이오 DB 마이그레이션 테스트 (REST)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/13.-2026-10-18-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%A0%84%ED%99%98%EA%B3%BC-%EA%B2%B9%EC%B9%9C-%ED%9A%8C%EC%9D%98%EC%9D%98-%EC%A0%84%EC%82%AC-%EB%88%84%EB%9D%BD)
+- 14\. [2026-10-26 Replica 제외 순간 ProxySQL이 BE 조회 연결을 끊는 문제](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/14.-2026-10-26-Replica-%EC%A0%9C%EC%99%B8-%EC%88%9C%EA%B0%84-ProxySQL%EC%9D%B4-BE-%EC%A1%B0%ED%9A%8C-%EC%97%B0%EA%B2%B0%EC%9D%84-%EB%81%8A%EB%8A%94-%EB%AC%B8%EC%A0%9C)
