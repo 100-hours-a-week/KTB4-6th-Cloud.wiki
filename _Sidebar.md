@@ -11,9 +11,11 @@
 - 7\. [ADR-007: CI 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90007%3A-CI-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95)
 - 8\. [ADR-008: Nginx 배포 방식 (이미지 관리 전략)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90008%3A-Nginx-%EB%B0%B0%ED%8F%AC-%EB%B0%A9%EC%8B%9D-%28%EC%9D%B4%EB%AF%B8%EC%A7%80-%EA%B4%80%EB%A6%AC-%EC%A0%84%EB%9E%B5%29)
 - 9\. [ADR-009: IaC 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90009%3A-IaC-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95)
-- 10\. [ADR-011: V2 리전 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90010%3A-V2-%EB%A6%AC%EC%A0%84-%EC%84%A0%EC%A0%95)
-- 11\. [ADR-0012: 실시간 회의를 유지하는 DB 이전 방식 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR-011%3A-db-migration-routing-and-replication)
-- 12\. [ADR-010: 5단계 운영 플랫폼 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90012%3A-5%EB%8B%A8%EA%B3%84-%EC%9A%B4%EC%98%81-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%84%A0%EC%A0%95)
+- 10\. [ADR-010: V2 리전 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90010%3A-V2-%EB%A6%AC%EC%A0%84-%EC%84%A0%EC%A0%95)
+- 11\. [ADR-011: 실시간 회의를 유지하는 DB 이전 방식 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR-011%3A-db-migration-routing-and-replication)
+- 12\. [ADR-012: 5단계 운영 플랫폼 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90012%3A-5%EB%8B%A8%EA%B3%84-%EC%9A%B4%EC%98%81-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%84%A0%EC%A0%95)
+- 13\. [ADR-013: 5단계 EKS 노드의 외부 통신 경로](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90013%3A-5%EB%8B%A8%EA%B3%84-EKS-%EB%85%B8%EB%93%9C%EC%9D%98-%EC%99%B8%EB%B6%80-%ED%86%B5%EC%8B%A0-%EA%B2%BD%EB%A1%9C)
+- 14\. [ADR-014: 5단계 EKS 클러스터 API 엔드포인트 접근 방식](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90014%3A-5%EB%8B%A8%EA%B3%84-EKS-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-API-%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8-%EC%A0%91%EA%B7%BC-%EB%B0%A9%EC%8B%9D)
 
 ### 📚 개인 문서
 - 1\. [서버 사이징 재검토 — 로컬 메모리 실측 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D)
