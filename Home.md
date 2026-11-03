@@ -61,6 +61,7 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 10 | [2026-10-11 V2 staging CI/CD 무중단 배포와 BE 서비스 분리](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/10.-10.11-V2-staging-CICD-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC%EC%99%80-BE-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%84%EB%A6%AC) |
 | 11 | [2026-10-25 BE CI/CD 중복 빌드 제거와 staging 배포 병렬화](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-10.25-BE-CICD-%EC%A4%91%EB%B3%B5-%EB%B9%8C%EB%93%9C-%EC%A0%9C%EA%B1%B0%EC%99%80-staging-%EB%B0%B0%ED%8F%AC-%EB%B3%91%EB%A0%AC%ED%99%94) |
 | 12 | [2026-10-25 점검 화면과 허용 IP 기반 운영 전환](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-10.25-%EC%A0%90%EA%B2%80-%ED%99%94%EB%A9%B4%EA%B3%BC-%ED%97%88%EC%9A%A9-IP-%EA%B8%B0%EB%B0%98-%EC%9A%B4%EC%98%81-%EC%A0%84%ED%99%98) |
+| 13 | [5단계 Pod 처리량 측정: staging에서 BE REST, BE 실시간 연결, AI 실시간 중계](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/13.-11.03-5%EB%8B%A8%EA%B3%84-Pod-%EC%B2%98%EB%A6%AC%EB%9F%89-%EC%B8%A1%EC%A0%95-%28staging%2C-%EB%AA%A9%EC%97%85-AI%29) |
 
 ## 🔧 트러블슈팅 기록
 
