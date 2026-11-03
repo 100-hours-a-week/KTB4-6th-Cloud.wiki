@@ -24,7 +24,7 @@ V1에는 서버 외에도 콘솔로 만든 접근 경로가 있다. 이 경로�
 | --- | --- | --- |
 | GitHub OIDC Provider와 IAM Role | BE, AI, FE 3개 레포의 GitHub Actions가 장기 자격증명 없이 단기 토큰으로 AWS에 접근 | 각 레포의 `cicd.yml`(`aws-actions/configure-aws-credentials`, `role-to-assume`), 팀 Wiki `3단계. CD(지속적 배포) 파이프라인 설계`(Wiki 링크 확인 필요) |
 | SSM Run Command | GitHub Actions가 EC2에 배포 명령을 보냄 (`aws ssm send-command`) | 같은 `cicd.yml`, 같은 설계 문서 |
-| SSM Parameter Store | `/meety/<dev\|prod>/<구역>/<KEY>` 경로로 서버 환경변수를 저장. 비밀값은 `SecureString`으로 저장. `push-params.sh`로 등록하고 IAM 정책 `meety-params-viewer`, `meety-params-editor`, `meety-params-read-server`로 권한을 나눔 | [10.03 환경변수 Parameter Store 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-10.03-%ED%99%98%EA%B2%BD%EB%B3%80%EC%88%98-Parameter-Store-%ED%85%8C%EC%8A%A4%ED%8A%B8) |
+| SSM Parameter Store | `/meety/<dev\|prod>/<구역>/<KEY>` 경로로 서버 환경변수를 저장. 비밀값은 `SecureString`으로 저장. `push-params.sh`로 등록하고 IAM 정책 `meety-params-viewer`, `meety-params-editor`, `meety-params-read-server`로 권한을 나눔 | [10.03 환경변수 Parameter Store 테스트](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/2.-10.03-%ED%99%98%EA%B2%BD%EB%B3%80%EC%88%98-Parameter-Store-%ED%85%8C%EC%8A%A4%ED%8A%B8) |
 | SSM Session Manager 포트 포워딩 | 팀원이 SSH 키 없이 개발 MySQL을 조회. 사용자 정의 Session 문서 `Meety-Dev-MySQL-Tunnel`과 IAM 정책 `MeetyDevMySQLTunnelAccess` 사용 | 트러블슈팅 `2026-10-04 SSM 포트 포워딩으로 dev MySQL 접속 실패`(Wiki 링크 확인 필요) |
 
 이 구성에서 나오는 조건은 세 가지다.
