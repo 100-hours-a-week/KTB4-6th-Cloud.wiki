@@ -36,6 +36,7 @@
 - 16\. [서울 DB 마이그레이션: Hikari 풀 확장 검증과 BE 이미지별 비교](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/16.-%EC%84%9C%EC%9A%B8-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-Hikari-%ED%92%80-%ED%99%95%EC%9E%A5-%EA%B2%80%EC%A6%9D)
 - 17\. [\[블로그 초안\] 느린 건 쿼리가 아니라 거리였다: 오하이오에서 서울로 DB를 옮기며 만난 38초](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/17.-%EB%B8%94%EB%A1%9C%EA%B7%B8-%EC%B4%88%EC%95%88-%EB%8A%90%EB%A6%B0-%EA%B1%B4-%EC%BF%BC%EB%A6%AC%EA%B0%80-%EC%95%84%EB%8B%88%EB%9D%BC-%EA%B1%B0%EB%A6%AC%EC%98%80%EB%8B%A4)
 - 18\. [2026-11-03 5단계 Pod 처리량 측정 (staging, 목업 AI)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/18.-5%EB%8B%A8%EA%B3%84-Pod-%EC%B2%98%EB%A6%AC%EB%9F%89-%EC%B8%A1%EC%A0%95-%28staging%2C-%EB%AA%A9%EC%97%85-AI%29)
+- 19\. [2026-11-03~04 5단계 Pod 크기 비교 측정 (staging, 목업 AI)](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/19.-5%EB%8B%A8%EA%B3%84-Pod-%ED%81%AC%EA%B8%B0-%EB%B9%84%EA%B5%90-%EC%B8%A1%EC%A0%95-%28staging%2C-%EB%AA%A9%EC%97%85-AI%29)
 
 ### 📋 작업 내역
 - 1\. [2026-10-02 ~ 10-05 AI 의존성 없는 부하테스트 50팀, 100팀](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-10.02-AI-%EC%9D%98%EC%A1%B4%EC%84%B1-%EC%97%86%EB%8A%94-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-50%ED%8C%80-100%ED%8C%80)
