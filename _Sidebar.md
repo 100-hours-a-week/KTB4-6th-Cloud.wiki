@@ -20,6 +20,7 @@
 - 16\. [ADR-016: 5단계 외부 요청 진입 방식](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90016%3A-5%EB%8B%A8%EA%B3%84-%EC%99%B8%EB%B6%80-%EC%9A%94%EC%B2%AD-%EC%A7%84%EC%9E%85-%EB%B0%A9%EC%8B%9D)
 - 17\. [ADR-017: 5단계 배포 경로와 GitOps 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90017%3A-5%EB%8B%A8%EA%B3%84-%EB%B0%B0%ED%8F%AC-%EA%B2%BD%EB%A1%9C%EC%99%80-GitOps-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95)
 - 18\. [ADR-018: 5단계 매니페스트 형식과 배포 전 검사](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90018%3A-5%EB%8B%A8%EA%B3%84-%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8-%ED%98%95%EC%8B%9D%EA%B3%BC-%EB%B0%B0%ED%8F%AC-%EC%A0%84-%EA%B2%80%EC%82%AC)
+- 19\. [ADR-019: 5단계 컨테이너 이미지 저장소 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90019%3A-5%EB%8B%A8%EA%B3%84-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%A0%80%EC%9E%A5%EC%86%8C-%EC%84%A0%EC%A0%95)
 
 ### 📚 개인 문서
 - 1\. [서버 사이징 재검토 — 로컬 메모리 실측 기록](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D)
