@@ -23,6 +23,8 @@ KTB4-6th-Cloud 프로젝트의 설계 결정(ADR), 인프라, 트러블슈팅 �
 | 14 | [ADR-014: 5단계 EKS 클러스터 API 엔드포인트 접근 방식](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90014%3A-5%EB%8B%A8%EA%B3%84-EKS-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-API-%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8-%EC%A0%91%EA%B7%BC-%EB%B0%A9%EC%8B%9D) |
 | 15 | [ADR-015: 5단계 외부 요청의 L7 처리 계층 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90015%3A-5%EB%8B%A8%EA%B3%84-%EC%99%B8%EB%B6%80-%EC%9A%94%EC%B2%AD%EC%9D%98-L7-%EC%B2%98%EB%A6%AC-%EA%B3%84%EC%B8%B5-%EC%84%A0%EC%A0%95) |
 | 16 | [ADR-016: 5단계 외부 요청 진입 방식](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90016%3A-5%EB%8B%A8%EA%B3%84-%EC%99%B8%EB%B6%80-%EC%9A%94%EC%B2%AD-%EC%A7%84%EC%9E%85-%EB%B0%A9%EC%8B%9D) |
+| 17 | [ADR-017: 5단계 배포 경로와 GitOps 도구 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90017%3A-5%EB%8B%A8%EA%B3%84-%EB%B0%B0%ED%8F%AC-%EA%B2%BD%EB%A1%9C%EC%99%80-GitOps-%EB%8F%84%EA%B5%AC-%EC%84%A0%EC%A0%95) |
+| 18 | [ADR-018: 5단계 매니페스트 형식과 배포 전 검사](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/ADR%E2%80%90018%3A-5%EB%8B%A8%EA%B3%84-%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8-%ED%98%95%EC%8B%9D%EA%B3%BC-%EB%B0%B0%ED%8F%AC-%EC%A0%84-%EA%B2%80%EC%82%AC) |
 
 ## 📚 개인 문서
 
