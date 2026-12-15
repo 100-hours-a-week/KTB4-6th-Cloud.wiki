@@ -57,6 +57,7 @@
 - 11\. [2026-10-25 BE CI/CD 중복 빌드 제거와 staging 배포 병렬화](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/11.-10.25-BE-CICD-%EC%A4%91%EB%B3%B5-%EB%B9%8C%EB%93%9C-%EC%A0%9C%EA%B1%B0%EC%99%80-staging-%EB%B0%B0%ED%8F%AC-%EB%B3%91%EB%A0%AC%ED%99%94)
 - 12\. [2026-10-25 점검 화면과 허용 IP 기반 운영 전환](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/12.-10.25-%EC%A0%90%EA%B2%80-%ED%99%94%EB%A9%B4%EA%B3%BC-%ED%97%88%EC%9A%A9-IP-%EA%B8%B0%EB%B0%98-%EC%9A%B4%EC%98%81-%EC%A0%84%ED%99%98)
 - 13\. [5단계 Pod 처리량 측정: staging에서 BE REST, BE 실시간 연결, AI 실시간 중계](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/13.-11.03-5%EB%8B%A8%EA%B3%84-Pod-%EC%B2%98%EB%A6%AC%EB%9F%89-%EC%B8%A1%EC%A0%95-%28staging%2C-%EB%AA%A9%EC%97%85-AI%29)
+- 14\. [2026-12-13~12-15 V3 3단계 RabbitMQ 구축과 마무리](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/14.-12.15-V3-3%EB%8B%A8%EA%B3%84-RabbitMQ-%EA%B5%AC%EC%B6%95%EA%B3%BC-%EB%A7%88%EB%AC%B4%EB%A6%AC)
 
 ### 🔧 트러블슈팅 기록
 - 1\. [2026-09-17 meety-data MySQL 메모리 튜닝](https://github.com/100-hours-a-week/KTB4-6th-Cloud/wiki/1.-2026%E2%80%9009%E2%80%9017-meety%E2%80%90data-MySQL-%EB%A9%94%EB%AA%A8%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
